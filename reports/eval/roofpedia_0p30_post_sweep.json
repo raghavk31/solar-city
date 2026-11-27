@@ -1,0 +1,17 @@
+{
+ "prob": "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\roofpedia_0p30\\merged_thr0.5_post\\prob.tif",
+ "census": [
+  "D:\\Work\\solar-city\\solar-city\\data\\labels\\census_objects.csv",
+  "D:\\Work\\solar-city\\solar-city\\data\\labels\\census_raghav_2026-11-27.csv"
+ ],
+ "done_cells": 1053,
+ "domain_km2": 1.5230786399999998,
+ "marks_in_domain": 188,
+ "buffer_m": 1.5,
+ "post": "roofpedia",
+ "min_px": 1,
+ "verify": [
+  "data/labels/verify_roofpedia_0p30_post.csv"
+ ],
+ "ref_thr": 0.3
+}

@@ -1,0 +1,9 @@
+tile_id,building_id,lon,lat,area_m2,stratum,reserve,crop_path
+mock_0001,b0001,77.1000,28.7000,120.5,apartment,0,tools/label/mock/mock_0001.png
+PV01_325119_1204074,b0002,77.1010,28.7010,80,apartment,0,data/public/jiang2021/PV01/PV01_Rooftop_FlatConcrete/PV01_325119_1204074.bmp
+PV01_325120_1204226,b0003,77.1020,28.7020,90,independent,0,data/public/jiang2021/PV01/PV01_Rooftop_FlatConcrete/PV01_325120_1204226.bmp
+PV01_325120_1204229,b0004,77.1030,28.7030,100,informal,0,data/public/jiang2021/PV01/PV01_Rooftop_FlatConcrete/PV01_325120_1204229.bmp
+PV01_325120_1204232,b0005,77.1040,28.7040,110,apartment,0,data/public/jiang2021/PV01/PV01_Rooftop_FlatConcrete/PV01_325120_1204232.bmp
+PV01_325123_1204226,b0006,77.1050,28.7050,120,independent,1,data/public/jiang2021/PV01/PV01_Rooftop_FlatConcrete/PV01_325123_1204226.bmp
+PV01_325123_1204229,b0007,77.1060,28.7060,130,informal,1,data/public/jiang2021/PV01/PV01_Rooftop_FlatConcrete/PV01_325123_1204229.bmp
+mock_missing,b0099,77.2,28.8,50,informal,0,tools/label/mock/does_not_exist.png

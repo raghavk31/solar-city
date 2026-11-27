@@ -1,0 +1,385 @@
+{
+ "run": "nrel_0p30",
+ "run_label": "NREL, 0.30 m",
+ "credit": "Imagery \"VJWD_FLOODS\" by Bhuvan deep work, via OpenAerialMap, CC BY 4.0; cropped and resampled by the Solar City project.",
+ "installations_found": 27,
+ "installations_total": 63,
+ "groups": [
+  {
+   "section": "fp",
+   "key": "water_heater",
+   "title": "Solar water heater",
+   "total": 1,
+   "shown": 1,
+   "items": [
+    {
+     "src": "img/fp_v_0177.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: solar water heater"
+    }
+   ]
+  },
+  {
+   "section": "fp",
+   "key": "dark_surface",
+   "title": "Dark roof, shadow or wet surface",
+   "total": 125,
+   "shown": 6,
+   "items": [
+    {
+     "src": "img/fp_v_0001.jpg",
+     "caption": "Flagged by NREL, 0.57 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: dark roof, shadow or wet surface"
+    },
+    {
+     "src": "img/fp_v_0002.jpg",
+     "caption": "Flagged by NREL, 0.57 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: dark roof, shadow or wet surface"
+    },
+    {
+     "src": "img/fp_v_0004.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: dark roof, shadow or wet surface"
+    },
+    {
+     "src": "img/fp_v_0005.jpg",
+     "caption": "Flagged by NREL, 0.57 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: dark roof, shadow or wet surface"
+    },
+    {
+     "src": "img/fp_v_0006.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: dark roof, shadow or wet surface"
+    },
+    {
+     "src": "img/fp_v_0007.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: dark roof, shadow or wet surface"
+    }
+   ]
+  },
+  {
+   "section": "fp",
+   "key": "sheet_roof",
+   "title": "Metal or sheet roof",
+   "total": 56,
+   "shown": 6,
+   "items": [
+    {
+     "src": "img/fp_v_0003.jpg",
+     "caption": "Flagged by NREL, 0.57 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: metal or sheet roof"
+    },
+    {
+     "src": "img/fp_v_0010.jpg",
+     "caption": "Flagged by NREL, 0.57 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: metal or sheet roof"
+    },
+    {
+     "src": "img/fp_v_0011.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: metal or sheet roof"
+    },
+    {
+     "src": "img/fp_v_0012.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: metal or sheet roof"
+    },
+    {
+     "src": "img/fp_v_0015.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: metal or sheet roof"
+    },
+    {
+     "src": "img/fp_v_0017.jpg",
+     "caption": "Flagged by NREL, 0.57 m, NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: metal or sheet roof"
+    }
+   ]
+  },
+  {
+   "section": "fp",
+   "key": "tarpaulin",
+   "title": "Tarpaulin",
+   "total": 6,
+   "shown": 6,
+   "items": [
+    {
+     "src": "img/fp_v_0013.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: tarpaulin"
+    },
+    {
+     "src": "img/fp_v_0045.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: tarpaulin"
+    },
+    {
+     "src": "img/fp_v_0073.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: tarpaulin"
+    },
+    {
+     "src": "img/fp_v_0079.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: tarpaulin"
+    },
+    {
+     "src": "img/fp_v_0092.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: tarpaulin"
+    },
+    {
+     "src": "img/fp_v_0114.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: tarpaulin"
+    }
+   ]
+  },
+  {
+   "section": "fp",
+   "key": "vegetation_ground",
+   "title": "Vegetation or ground",
+   "total": 5,
+   "shown": 3,
+   "items": [
+    {
+     "src": "img/fp_v_0040.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m, Roofpedia clean-up, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: vegetation or ground"
+    },
+    {
+     "src": "img/fp_v_0075.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: vegetation or ground"
+    },
+    {
+     "src": "img/fp_v_0089.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: vegetation or ground"
+    }
+   ]
+  },
+  {
+   "section": "census_miss",
+   "key": "pv",
+   "title": "PV the census missed",
+   "total": 8,
+   "shown": 8,
+   "items": [
+    {
+     "src": "img/fp_v_0163.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0164.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0165.jpg",
+     "caption": "Flagged by NREL, 0.57 m, NREL, 0.30 m, Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0166.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.57 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0167.jpg",
+     "caption": "Flagged by NREL, 0.30 m, Roofpedia clean-up, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0209.jpg",
+     "caption": "Flagged by NREL, 0.30 m, Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0213.jpg",
+     "caption": "Flagged by NREL, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    },
+    {
+     "src": "img/fp_v_0214.jpg",
+     "caption": "Flagged by Roofpedia raw, 0.30 m.",
+     "alt": "Rooftop crop with a circle on a detection checked as: pv the census missed"
+    }
+   ]
+  },
+  {
+   "section": "wh",
+   "key": "water_heater_ignored",
+   "title": "Solar water heaters the models ignored",
+   "total": 30,
+   "ignored": 30,
+   "shown": 6,
+   "items": [
+    {
+     "src": "img/wh_01.jpg",
+     "caption": "Not detected by any run at its default threshold.",
+     "alt": "Rooftop crop with a circle on a solar water heater from the census"
+    },
+    {
+     "src": "img/wh_02.jpg",
+     "caption": "Not detected by any run at its default threshold.",
+     "alt": "Rooftop crop with a circle on a solar water heater from the census"
+    },
+    {
+     "src": "img/wh_03.jpg",
+     "caption": "Not detected by any run at its default threshold.",
+     "alt": "Rooftop crop with a circle on a solar water heater from the census"
+    },
+    {
+     "src": "img/wh_04.jpg",
+     "caption": "Not detected by any run at its default threshold.",
+     "alt": "Rooftop crop with a circle on a solar water heater from the census"
+    },
+    {
+     "src": "img/wh_05.jpg",
+     "caption": "Not detected by any run at its default threshold.",
+     "alt": "Rooftop crop with a circle on a solar water heater from the census"
+    },
+    {
+     "src": "img/wh_06.jpg",
+     "caption": "Not detected by any run at its default threshold.",
+     "alt": "Rooftop crop with a circle on a solar water heater from the census"
+    }
+   ]
+  },
+  {
+   "section": "arrays",
+   "key": "small_False",
+   "title": "Small (about 4 panels or fewer), missed",
+   "total": 23,
+   "shown": 8,
+   "items": [
+    {
+     "src": "img/arr_a_029.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_035.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_036.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_040.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_043.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_044.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_053.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    },
+    {
+     "src": "img/arr_a_057.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (small (about 4 panels or fewer)), missed by the model"
+    }
+   ]
+  },
+  {
+   "section": "arrays",
+   "key": "typical_False",
+   "title": "Typical, missed",
+   "total": 9,
+   "shown": 4,
+   "items": [
+    {
+     "src": "img/arr_a_013.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), missed by the model"
+    },
+    {
+     "src": "img/arr_a_020.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), missed by the model"
+    },
+    {
+     "src": "img/arr_a_038.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), missed by the model"
+    },
+    {
+     "src": "img/arr_a_039.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), missed by the model"
+    }
+   ]
+  },
+  {
+   "section": "arrays",
+   "key": "typical_True",
+   "title": "Typical, found",
+   "total": 26,
+   "shown": 4,
+   "items": [
+    {
+     "src": "img/arr_a_001.jpg",
+     "caption": "NREL, 0.30 m: found.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), found by the model"
+    },
+    {
+     "src": "img/arr_a_028.jpg",
+     "caption": "NREL, 0.30 m: found.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), found by the model"
+    },
+    {
+     "src": "img/arr_a_030.jpg",
+     "caption": "NREL, 0.30 m: found.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), found by the model"
+    },
+    {
+     "src": "img/arr_a_032.jpg",
+     "caption": "NREL, 0.30 m: found.",
+     "alt": "Rooftop crop with a circle on a census PV installation (typical), found by the model"
+    }
+   ]
+  },
+  {
+   "section": "arrays",
+   "key": "edge_or_blur_None",
+   "title": "At the image edge or blurred",
+   "total": 3,
+   "shown": 3,
+   "items": [
+    {
+     "src": "img/arr_a_003.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (at the image edge or blurred), missed by the model"
+    },
+    {
+     "src": "img/arr_a_011.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (at the image edge or blurred), missed by the model"
+    },
+    {
+     "src": "img/arr_a_090.jpg",
+     "caption": "NREL, 0.30 m: missed.",
+     "alt": "Rooftop crop with a circle on a census PV installation (at the image edge or blurred), missed by the model"
+    }
+   ]
+  }
+ ],
+ "bytes": 1684694
+}

@@ -1,0 +1,15 @@
+.venv/
+data/raw/
+data/public/
+__pycache__/
+.ipynb_checkpoints/
+.venv-*/
+data/site/
+data/crops/
+reports/figures/models/roofpedia_ny_sample/
+data/census/tiles/
+data/model_outputs/
+notebooks/learn/artifacts/
+data/verify/crops/
+data/arrays/crops/
+data/groups/crops/

@@ -1,0 +1,127 @@
+{
+ "census": {
+  "pv": 63,
+  "water_heater": 30,
+  "unsure": 46,
+  "pv_clicks": 105,
+  "water_heater_clicks": 33,
+  "unsure_clicks": 50,
+  "cells": 1053,
+  "cells_done": 1053,
+  "area_km2": 1.52,
+  "blur": 3,
+  "pv_excl_blur": 60,
+  "census_missed_min": 8,
+  "tags": [
+   {
+    "tag": "typical",
+    "label": "Typical",
+    "arrays": 35
+   },
+   {
+    "tag": "small",
+    "label": "Small (about 4 panels or fewer)",
+    "arrays": 24
+   },
+   {
+    "tag": "edge_or_blur",
+    "label": "At the image edge or blurred",
+    "arrays": 3
+   },
+   {
+    "tag": "sheet_roof",
+    "label": "On a sheet roof",
+    "arrays": 1
+   }
+  ]
+ },
+ "best_run": "roofpedia_0p30_raw",
+ "heldout_f1_min": 0.207,
+ "heldout_f1_max": 0.452,
+ "max_wh_any_run_any_threshold": 1,
+ "max_census_wh_hit_any_threshold": 1,
+ "census_wh_hit_default": 0,
+ "checked": {
+  "total": 216,
+  "categories": [
+   {
+    "key": "water_heater",
+    "label": "Solar water heater",
+    "count": 1
+   },
+   {
+    "key": "dark_surface",
+    "label": "Dark roof, shadow or wet surface",
+    "count": 125
+   },
+   {
+    "key": "sheet_roof",
+    "label": "Metal or sheet roof",
+    "count": 56
+   },
+   {
+    "key": "tarpaulin",
+    "label": "Tarpaulin",
+    "count": 6
+   },
+   {
+    "key": "vegetation_ground",
+    "label": "Vegetation or ground",
+    "count": 5
+   },
+   {
+    "key": "pv",
+    "label": "PV the census missed",
+    "count": 8
+   },
+   {
+    "key": "unsure",
+    "label": "Unsure",
+    "count": 15
+   }
+  ]
+ },
+ "official": {
+  "installations": 688,
+  "section": "Ajit Singh Nagar section (SEC-AJITSINGHNAGAR)",
+  "as_on": "27 Nov 2026",
+  "source": "APCPDCL, PM Surya Ghar report, https://apcpdcl.in/PMSURYAGHAR/pmsgHome",
+  "caveat": "The section boundary is unpublished, the overlap with the imagery is only partial, and the official figure is cumulative to today, after the imagery date. These numbers cannot be compared directly."
+ },
+ "imagery_attribution": "Imagery: \"VJWD_FLOODS\" (uploaded by OAM user \"Bhuvan deep work\", provider listed as \"Bhuvan\"), via OpenAerialMap. \u00a9 Open Imagery Network contributors. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Resampled to 0.06 m, 0.30 m and 0.57 m and cropped by the Solar City project.",
+ "built": "28 Nov 2026",
+ "show_gallery": true,
+ "buffer_m": 1.5,
+ "detections_check": {
+  "nrel_0p5725": {
+   "geojson_features": 49,
+   "outside_grid": 0,
+   "scored_n_obj": 49
+  },
+  "nrel_0p30": {
+   "geojson_features": 127,
+   "outside_grid": 0,
+   "scored_n_obj": 127
+  },
+  "roofpedia_0p30_raw": {
+   "geojson_features": 55,
+   "outside_grid": 0,
+   "scored_n_obj": 55
+  },
+  "roofpedia_0p30_post": {
+   "geojson_features": 11,
+   "outside_grid": 0,
+   "scored_n_obj": 11
+  },
+  "roofpedia_0p5725_raw": {
+   "geojson_features": 4,
+   "outside_grid": 0,
+   "scored_n_obj": 4
+  },
+  "roofpedia_0p5725_post": {
+   "geojson_features": 1,
+   "outside_grid": 0,
+   "scored_n_obj": 1
+  }
+ }
+}

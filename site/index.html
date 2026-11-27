@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar City: rooftop PV in Singh Nagar</title>
+<meta name="description" content="Open rooftop solar detection models tested against a full human census of one Vijayawada neighbourhood.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+
+<header class="intro">
+  <p class="kicker">Solar City, rung one</p>
+  <h1>Can open models find rooftop solar in an Indian neighbourhood?</h1>
+  <p class="lede">We ran two open rooftop solar detection models, unchanged, over drone imagery
+  of Singh Nagar in Vijayawada, Andhra Pradesh, and compared what they found with a census in
+  which one person looked at every 40&nbsp;m square of the <span data-k="area"></span>&nbsp;sq&nbsp;km
+  site and marked every solar installation by hand. The models were trained on American and
+  European roofs. Here the best of them finds about a third of the installations at its default
+  setting, and most of what the models flag is not solar.</p>
+</header>
+
+<section class="numbers" aria-label="Headline numbers">
+  <div class="stat">
+    <div class="big" data-k="pv"></div>
+    <div class="cap">PV installations in the census. <span data-k="pv_excl_blur"></span> excluding
+      <span data-k="blur"></span> in blurred parts of the mosaic.</div>
+  </div>
+  <div class="stat">
+    <div class="big"><span data-k="best_recall"></span><span class="sep"> / </span><span data-k="best_precision"></span></div>
+    <div class="cap">Recall and precision of the best model, <span data-k="best_label"></span>,
+      at its default threshold: it found <span data-k="best_found"></span> of
+      <span data-k="pv"></span> installations.</div>
+  </div>
+  <div class="stat">
+    <div class="big"><span data-k="ho_min"></span> to <span data-k="ho_max"></span></div>
+    <div class="cap">F1 on held-out halves of the site, with each model's threshold tuned on
+      the other half.</div>
+  </div>
+</section>
+
+<aside class="official">
+  <p><strong>The official figure.</strong> The distribution company APCPDCL reports
+  <span data-k="off_n"></span> installations for its <span data-k="off_section"></span>
+  (as on <span data-k="off_date"></span>). This is not a check on the census.
+  <span data-k="off_caveat"></span></p>
+</aside>
+
+<section id="map-section">
+  <h2>Where the installations are</h2>
+  <p>Each square is one 40&nbsp;m census cell. Counts are shown per cell only; no single
+  installation or detection is plotted. Each installation is counted in the cell of its
+  first census click. Pick a model to see, cell by cell, the installations it found, the
+  ones it missed and the false alarms.</p>
+  <div class="controls">
+    <label>Model <select id="map-run"></select></label>
+    <div class="seg" role="radiogroup" aria-label="What to show" id="map-layer"></div>
+  </div>
+  <div id="map" role="region" aria-label="Map of census cells"></div>
+  <div class="legend" id="map-legend"></div>
+  <p class="note" id="map-total"></p>
+</section>
+
+<section>
+  <h2>How each model did</h2>
+  <p>At each model's default threshold (NREL 0.35, Roofpedia 0.5). Each model was run at
+  the pixel size it was built for (primary) and at the other one (secondary). An
+  installation counts as found if any detection lies within <span data-k="buffer"></span>&nbsp;m
+  of any of its census clicks. Recall is out of the <span data-k="pv"></span> census installations.</p>
+  <div class="scroll"><table id="t-default"></table></div>
+
+  <h3>Held-out check</h3>
+  <p>The cells were split into two halves by a checkerboard of 160&nbsp;m blocks. For each
+  model the threshold with the best F1 on one half was scored on the other half, both
+  ways round. Installations in blurred parts of the mosaic are left out here
+  (<span data-k="pv_excl_blur"></span> installations in total).</p>
+  <div class="scroll"><table id="t-heldout"></table></div>
+  <p>Tuning the threshold on local data does not rescue the models. Held-out F1 stays
+  between <span data-k="ho_min"></span> and <span data-k="ho_max"></span>, close to the
+  default-threshold figures, and the chosen threshold moves a lot between halves.
+  Roofpedia at 0.57&nbsp;m scores 0 on both.</p>
+</section>
+
+<section>
+  <h2>Thresholds</h2>
+  <p>Each model gives every pixel a score; the threshold decides which scores count as
+  solar. Raising it trades recall for precision. Pick a model to highlight it.</p>
+  <div class="controls"><label>Model <select id="curve-run"></select></label></div>
+  <div class="charts">
+    <figure><figcaption>Recall against threshold</figcaption><div id="c-recall" class="chart"></div></figure>
+    <figure><figcaption>Precision against threshold</figcaption><div id="c-precision" class="chart"></div></figure>
+    <figure><figcaption>Precision against recall</figcaption><div id="c-pr" class="chart"></div></figure>
+  </div>
+  <p class="note">Sweeps start at each model's check threshold (NREL 0.57&nbsp;m at 0.2, NREL
+  0.30&nbsp;m at 0.35, Roofpedia at 0.3); below that, detections were not checked by hand.
+  Points with no detections have no precision and are left out. The best F1 anywhere on
+  these curves is <span data-k="best_sweep_f1"></span>.</p>
+</section>
+
+<section>
+  <h2>Why installations are missed</h2>
+  <p>Every census click was tagged by its most noticeable feature before any model output
+  was seen, and each installation takes the most common tag among its clicks. Found out of
+  the installations with each tag, at default thresholds.</p>
+  <div class="scroll"><table id="t-tags"></table></div>
+  <p>Small installations, about four panels or fewer, are more than a third of all
+  installations here (<span data-k="small"></span> of <span data-k="pv"></span>), and the models
+  almost never find them. That is the largest single cause of missed installations. Typical
+  installations are found at best three times in four. The blurred ones are an artefact of
+  the mosaic, not a failure of the models.</p>
+</section>
+
+<section>
+  <h2>What the models mistake for panels</h2>
+  <p>Every detection that matched no census click was checked by hand: <span data-k="checked_total"></span>
+  in all, pooled across models at their check thresholds.</p>
+  <div id="c-cats" class="bars"></div>
+  <p class="finding">The starting hypothesis was that solar water heaters, common on Indian
+  roofs and similar in size and colour to panels, would be the main false positive.
+  <strong>The water-heater hypothesis is not supported at this site.</strong> Of the
+  <span data-k="wh"></span> water heaters in the census, no model fires on more than
+  <span data-k="wh_max"></span> at any threshold checked, and none at the default thresholds.
+  The one water heater among the checked false alarms (NREL at 0.30&nbsp;m) is one the
+  census had not marked. Most false alarms are dark or
+  stained flat concrete roofs, shadows and wet surfaces (the imagery was flown during
+  floods), then corrugated metal or sheet roofs.</p>
+  <h3>By model, at default thresholds</h3>
+  <div class="scroll"><table id="t-cats"></table></div>
+</section>
+
+<section id="gallery" hidden>
+  <h2>Gallery</h2>
+  <p>Crops of 24&nbsp;m square from the drone mosaic, shown at 0.06&nbsp;m per pixel, which is
+  sharper than what the models saw. The yellow circle marks the detection or the census mark.
+  Images are picked by a fixed rule (the first few by id in each group), not by hand, with
+  one crop per installation or water heater, at its first census click.</p>
+  <div id="gallery-body"></div>
+  <p class="credit" id="gallery-credit"></p>
+</section>
+<section id="gallery-pending" hidden>
+  <h2>Image gallery: pending licence confirmation</h2>
+  <p>Example crops will appear here once the imagery licence is confirmed.</p>
+</section>
+
+<section>
+  <h2>Methods</h2>
+  <p><strong>Imagery.</strong> A drone mosaic of Singh Nagar from OpenAerialMap, captured
+  during the September 2024 floods (date inferred from the floodwater), about 0.03&nbsp;m
+  per pixel. It was averaged down to 0.30&nbsp;m and 0.57&nbsp;m for the models.</p>
+  <p><strong>Models.</strong> NREL Panel-Segmentation (v1.0.0) and Roofpedia's solar
+  weights, run zero-shot with no retraining, on overlapping tiles merged into one score map
+  per run. Roofpedia is reported before and after its own clean-up step, which removes
+  shapes narrower than about 4.5&nbsp;m. DeepSolar would
+  not run on current Python and was dropped.</p>
+  <p><strong>Census.</strong> One person viewed all <span data-k="cells"></span> cells of
+  40&nbsp;m at 0.06&nbsp;m per pixel and clicked every PV installation, every solar water heater
+  and anything unsure, before seeing any model output. Some installations got one click per
+  panel group, so clicks of one type within 3.5&nbsp;m of each other were shown to the owner,
+  who decided for each group whether it was one installation. Result:
+  <span data-k="pv"></span> PV installations (from <span data-k="pv_clicks"></span> clicks),
+  <span data-k="wh"></span> water heaters (<span data-k="wh_clicks"></span> clicks) and
+  <span data-k="unsure"></span> unsure objects (<span data-k="unsure_clicks"></span> clicks).</p>
+  <p><strong>Scoring.</strong> An installation counts as found if any of its clicks lies within
+  <span data-k="buffer"></span>&nbsp;m of a detection. Detections that matched no click were
+  checked by hand; the <span data-k="census_missed"></span> that turned out to be installations
+  the census missed count as correct for precision, and detections on unsure marks are left out.
+  Thresholds were swept in steps of 0.05.</p>
+</section>
+
+<section>
+  <h2>Limitations</h2>
+  <ul>
+    <li>One neighbourhood of <span data-k="area"></span>&nbsp;sq&nbsp;km. The results may not
+      hold elsewhere in India.</li>
+    <li>Drone imagery flown during floods and downsampled is not the same as native
+      satellite imagery at 0.3 to 0.5&nbsp;m. Wet surfaces from the floods are among the
+      false alarms.</li>
+    <li>The census was done by one person, who missed at least <span data-k="census_missed"></span>
+      installations that the models found. Recall is measured against the census alone.</li>
+    <li>The official APCPDCL figure covers an unpublished area that only partly overlaps the
+      imagery, and counts up to today. It cannot be compared with the census.</li>
+    <li>Water heaters are uncommon here (<span data-k="wh"></span> against
+      <span data-k="pv"></span> PV installations). The hypothesis may still hold in north India or on
+      satellite imagery; this site cannot say.</li>
+  </ul>
+</section>
+
+<section class="credits">
+  <h2>Data and code</h2>
+  <ul>
+    <li id="credit-imagery">Imagery: "VJWD_FLOODS" (uploaded by OAM user "Bhuvan deep work",
+      provider listed as "Bhuvan"), via <a href="https://map.openaerialmap.org/">OpenAerialMap</a>.
+      &copy; Open Imagery Network contributors. Licensed
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Resampled to 0.06 m,
+      0.30 m and 0.57 m and cropped by the Solar City project.</li>
+    <li>Building footprints (for the rooftop sample): Overture Maps Foundation, ODbL.</li>
+    <li>NREL Panel-Segmentation, National Renewable Energy Laboratory.</li>
+    <li>Roofpedia, solar model weights, CC BY 4.0.</li>
+    <li>Base map: &copy; OpenStreetMap contributors, ODbL.</li>
+  </ul>
+  <p><a href="#repo">Code and labels</a> (repository not yet public).</p>
+</section>
+
+</main>
+<footer><p>Solar City, rung one. Singh Nagar, Vijayawada.<span class="built"> Built from the
+evaluation files on <span data-k="built"></span>.</span></p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

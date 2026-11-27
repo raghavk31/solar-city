@@ -1,0 +1,32 @@
+{
+ "nrel_0p5725": [
+  "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\nrel_0p5725\\merged_thr0.35\\prob.tif",
+  null,
+  0.2
+ ],
+ "nrel_0p30": [
+  "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\nrel_0p30\\merged_thr0.35\\prob.tif",
+  null,
+  0.35
+ ],
+ "roofpedia_0p30_raw": [
+  "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\roofpedia_0p30\\merged_thr0.5_raw\\prob.tif",
+  null,
+  0.3
+ ],
+ "roofpedia_0p30_post": [
+  "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\roofpedia_0p30\\merged_thr0.5_post\\prob.tif",
+  "roofpedia",
+  0.3
+ ],
+ "roofpedia_0p5725_raw": [
+  "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\roofpedia_0p5725\\merged_thr0.5_raw\\prob.tif",
+  null,
+  0.3
+ ],
+ "roofpedia_0p5725_post": [
+  "D:\\Work\\solar-city\\solar-city\\data\\model_outputs\\roofpedia_0p5725\\merged_thr0.5_post\\prob.tif",
+  "roofpedia",
+  0.3
+ ]
+}

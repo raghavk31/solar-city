@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar City Groups</title>
+<style>
+  :root {
+    --bg: #111317;
+    --panel: #1a1d23;
+    --line: #2c313a;
+    --text: #e6e8eb;
+    --muted: #8b929c;
+    --accent: #f2b33d;
+    --pv: #4f8cff;
+    --nopv: #8b929c;
+    --unsure: #c084fc;
+    --wh: #f97316;
+    --both: #22c55e;
+    --wrong: #eab308;
+    --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; grid-template-columns: 1fr 320px; grid-template-rows: auto 1fr;
+    grid-template-areas: "top top" "stage side";
+  }
+  header {
+    grid-area: top; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+    padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .meta { color: var(--muted); }
+  header .meta b { color: var(--text); font-weight: 600; }
+  header .spacer { flex: 1; }
+  button, .btn {
+    background: #262a32; color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--muted); }
+  label.chk { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); cursor: pointer; }
+  #stage {
+    grid-area: stage; position: relative; overflow: hidden; background: #000;
+    display: flex; align-items: center; justify-content: center; min-height: 0;
+  }
+  #stage.zoomed { overflow: auto; display: block; }
+  #img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+    image-rendering: auto;
+  }
+  #stage.zoomed #img { width: 200%; height: 200%; }
+  #img.crisp { image-rendering: pixelated; image-rendering: crisp-edges; }
+  #badge {
+    position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 4px;
+    font-weight: 700; font-size: 16px; background: rgba(0,0,0,.7); pointer-events: none;
+  }
+  #viewtag {
+    position: absolute; top: 10px; right: 10px; padding: 2px 8px; border-radius: 4px;
+    font-size: 12px; background: rgba(0,0,0,.7); color: var(--muted); pointer-events: none;
+  }
+  #flash {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 4px; background: rgba(0,0,0,.85);
+    opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap;
+  }
+  #flash.on { opacity: 1; }
+  #empty { color: var(--muted); padding: 24px; text-align: center; max-width: 560px; }
+  aside {
+    grid-area: side; border-left: 1px solid var(--line); background: var(--panel);
+    padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+  }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .kv span:nth-child(even) { word-break: break-all; }
+  table.keys { border-collapse: collapse; width: 100%; }
+  table.keys td { padding: 2px 4px; vertical-align: top; }
+  kbd {
+    display: inline-block; min-width: 22px; text-align: center; padding: 1px 5px;
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px;
+    background: #262a32; font: 12px ui-monospace, Consolas, monospace;
+  }
+  textarea {
+    width: 100%; min-height: 56px; resize: vertical; background: #0f1115; color: var(--text);
+    border: 1px solid var(--line); border-radius: 4px; padding: 6px; font: inherit;
+  }
+  textarea:focus { outline: 1px solid var(--accent); }
+  .hint { color: var(--muted); font-size: 12px; }
+  .def { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .def svg { flex: none; }
+  .bar { height: 6px; background: #262a32; border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; }
+  .l-pv { color: var(--pv); } .l-no_pv { color: var(--nopv); } .l-unsure { color: var(--unsure); }
+  .l-water_heater { color: var(--wh); } .l-both { color: var(--both); } .l-wrong_target { color: var(--wrong); }
+  #modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none;
+    align-items: center; justify-content: center; z-index: 10;
+  }
+  #modal.on { display: flex; }
+  #modal form { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px; width: min(360px, 90vw); }
+  #modal input {
+    width: 100%; margin: 10px 0; padding: 6px; background: #0f1115; color: var(--text);
+    border: 1px solid var(--line); border-radius: 4px; font: inherit;
+  }
+  @media (max-width: 800px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 60vh auto; grid-template-areas: "top" "stage" "side"; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Solar City: one installation or several?</h1>
+  <span class="meta">tile <b id="hTile">-</b></span>
+  <span class="meta">stratum <b id="hStratum">-</b></span>
+  <span class="meta"><b id="hPos">0 / 0</b> shown</span>
+  <span class="meta">labelled <b id="hProg">0 / 0</b></span>
+  <span class="spacer"></span>
+  <label class="chk" style="display:none"><input type="checkbox" id="optReserve"> include reserve</label>
+  <label class="chk"><input type="checkbox" id="optCrisp"> crisp pixels</label>
+  <button id="btnExport" type="button">Export CSV</button>
+  <label class="btn" for="fileImport">Import CSV</label>
+  <input type="file" id="fileImport" accept=".csv,text/csv" hidden>
+</header>
+
+<main id="stage">
+  <img id="img" alt="" hidden>
+  <div id="empty">Loading sample...</div>
+  <div id="badge" hidden></div>
+  <div id="viewtag" hidden></div>
+  <div id="flash"></div>
+</main>
+
+<aside>
+  <section>
+    <h2>Progress</h2>
+    <div class="bar"><div id="progBar"></div></div>
+    <div class="hint" id="progText" style="margin-top:4px"></div>
+  </section>
+
+  <section>
+    <h2>Current tile</h2>
+    <div class="kv">
+      <span>label</span><span id="iLabel">-</span>
+      <span>group</span><span id="iBuilding">-</span>
+      <span>area m2</span><span id="iArea">-</span>
+      <span>UTM E, N</span><span id="iLonLat">-</span>
+      <span>labeller</span><span><a href="#" id="iLabeller" style="color:inherit">-</a></span>
+      <span>view</span><span id="iView">-</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Note</h2>
+    <textarea id="note" placeholder="Press T to type a note. Enter saves, Shift+Enter new line, Esc cancels."></textarea>
+  </section>
+
+  <section>
+    <h2>Keys</h2>
+    <table class="keys">
+      <tr><td><kbd>O</kbd></td><td>all the numbered clicks are ONE installation</td></tr>
+      <tr><td><kbd>S</kbd></td><td>each click is a SEPARATE installation</td></tr>
+      <tr><td><kbd>M</kbd></td><td>mixed: press T and note which numbers belong together, e.g. "1-4 one, 5 separate"</td></tr>
+      <tr><td><kbd>&larr;</kbd> <kbd>Bksp</kbd></td><td>previous</td></tr>
+      <tr><td><kbd>&rarr;</kbd></td><td>next unlabelled</td></tr>
+      <tr><td><kbd>T</kbd></td><td>note (Enter saves)</td></tr>
+      <tr><td><kbd>R</kbd></td><td>annotated / raw image</td></tr>
+      <tr><td><kbd>Z</kbd></td><td>zoom 2x</td></tr>
+      <tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>brightness (<span id="bri">100</span>%)</td></tr>
+      <tr><td><kbd>P</kbd></td><td>crisp pixels</td></tr>
+      <tr><td><kbd>Del</kbd></td><td>clear this label</td></tr>
+    </table>
+    <div class="hint">Labelling keys move on to the next unlabelled tile.</div>
+  </section>
+
+  <section>
+    <h2>What counts</h2>
+    <div class="def">
+      <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true">
+        <rect x="1" y="1" width="52" height="38" fill="#0b1a3a" stroke="#6b7da8"/>
+        <g stroke="#3b5a9a" stroke-width="1">
+          <line x1="14" y1="1" x2="14" y2="39"/><line x1="27" y1="1" x2="27" y2="39"/><line x1="40" y1="1" x2="40" y2="39"/>
+          <line x1="1" y1="10" x2="53" y2="10"/><line x1="1" y1="20" x2="53" y2="20"/><line x1="1" y1="30" x2="53" y2="30"/>
+        </g>
+      </svg>
+      <div><b class="l-pv">PV</b>: dark blue or black panels with a visible cell grid, often in rows or arrays.</div>
+    </div>
+    <div class="def">
+      <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true">
+        <rect x="4" y="16" width="26" height="20" fill="#1c2330" stroke="#8a93a3"/>
+        <line x1="4" y1="26" x2="30" y2="26" stroke="#8a93a3"/>
+        <rect x="32" y="6" width="18" height="9" rx="4.5" fill="#d9dde3" stroke="#8a93a3"/>
+        <line x1="40" y1="15" x2="22" y2="16" stroke="#8a93a3"/>
+      </svg>
+      <div><b class="l-water_heater">Water heater</b>: a smaller flat-plate collector (or two) usually with a cylindrical tank attached.</div>
+    </div>
+    <div class="hint">Each image shows census clicks (magenta, numbered) that sit close together. One installation means all panels that belong together on one roof, one system, even if you clicked its panel groups separately. Separate installations means different systems, usually on different roofs or clearly apart. Only the human labeller decides. When in doubt, press U and add a note.</div>
+  </section>
+
+  <section>
+    <h2>Data</h2>
+    <div class="hint" id="srcText"></div>
+  </section>
+</aside>
+
+<div id="modal">
+  <form id="nameForm">
+    <b>Who is labelling?</b>
+    <div class="hint">Stored in this browser and written into every label row.</div>
+    <input id="nameInput" autocomplete="off" required maxlength="60">
+    <button type="submit">Start</button>
+  </form>
+</div>
+
+<!-- Core logic: no DOM access, so it can be tested in Node. -->
+<script id="core">
+"use strict";
+var LABELS = ["one", "separate", "mixed"];
+var OUT_COLS = ["tile_id", "easting", "northing", "label", "note", "labeller", "timestamp"];
+
+// RFC 4180 style parser. Handles quoted fields with commas, quotes, CR/LF newlines, and a BOM.
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  var rows = [], row = [], field = "", i = 0, n = text.length, inQ = false;
+  while (i < n) {
+    var c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+        inQ = false; i++; continue;
+      }
+      field += c; i++; continue;
+    }
+    if (c === '"') { inQ = true; i++; continue; }
+    if (c === ",") { row.push(field); field = ""; i++; continue; }
+    if (c === "\r") { if (text[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += c; i++;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  // drop fully empty lines
+  return rows.filter(function (r) { return !(r.length === 1 && r[0] === ""); });
+}
+
+// Parse into objects keyed by trimmed header names.
+function parseCSVObjects(text) {
+  var rows = parseCSV(text);
+  if (!rows.length) return { header: [], rows: [] };
+  var header = rows[0].map(function (h) { return h.trim(); });
+  var out = [];
+  for (var r = 1; r < rows.length; r++) {
+    var o = {};
+    for (var c = 0; c < header.length; c++) o[header[c]] = rows[r][c] !== undefined ? rows[r][c] : "";
+    out.push(o);
+  }
+  return { header: header, rows: out };
+}
+
+function csvField(v) {
+  var s = v === null || v === undefined ? "" : String(v);
+  if (/[",\r\n]/.test(s) || /^\s|\s$/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function toCSV(header, rows) {
+  var lines = [header.map(csvField).join(",")];
+  rows.forEach(function (r) { lines.push(header.map(function (h) { return csvField(r[h]); }).join(",")); });
+  return lines.join("\r\n") + "\r\n";
+}
+
+// ISO 8601 with the local UTC offset, e.g. 2026-11-27T14:03:05+05:30
+function isoLocal(d) {
+  d = d || new Date();
+  function p(x) { return (x < 10 ? "0" : "") + x; }
+  var off = -d.getTimezoneOffset(), sign = off >= 0 ? "+" : "-";
+  off = Math.abs(off);
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" +
+    p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) +
+    sign + p(Math.floor(off / 60)) + ":" + p(off % 60);
+}
+
+function tsValue(ts) { var t = Date.parse(ts); return isNaN(t) ? -Infinity : t; }
+
+// Merge label records (objects keyed by tile_id). Latest timestamp wins; ties keep existing.
+// Returns {merged, added, updated, skipped, invalid}.
+function mergeLabels(existing, incoming) {
+  var merged = {}, k, added = 0, updated = 0, skipped = 0, invalid = 0;
+  for (k in existing) merged[k] = existing[k];
+  incoming.forEach(function (r) {
+    var id = (r.tile_id || "").trim();
+    if (!id || LABELS.indexOf(r.label) < 0) { invalid++; return; }
+    var rec = { tile_id: id, easting: r.easting || "", northing: r.northing || "", label: r.label,
+      note: r.note || "", labeller: r.labeller || "", timestamp: r.timestamp || "" };
+    var cur = merged[id];
+    if (!cur) { merged[id] = rec; added++; }
+    else if (tsValue(rec.timestamp) > tsValue(cur.timestamp)) { merged[id] = rec; updated++; }
+    else skipped++;
+  });
+  return { merged: merged, added: added, updated: updated, skipped: skipped, invalid: invalid };
+}
+
+// Export rows: sample order first, then any other labelled tiles. Only rows with a valid label.
+function exportRows(labels, order) {
+  var seen = {}, out = [];
+  (order || []).forEach(function (id) {
+    var r = labels[id];
+    if (r && LABELS.indexOf(r.label) >= 0 && !seen[id]) { out.push(r); seen[id] = 1; }
+  });
+  Object.keys(labels).sort().forEach(function (id) {
+    var r = labels[id];
+    if (!seen[id] && r && LABELS.indexOf(r.label) >= 0) out.push(r);
+  });
+  return out;
+}
+
+function safeName(s) { return String(s || "anon").trim().replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "anon"; }
+
+function rawTwinPath(cropPath, tileId) {
+  var i = cropPath.lastIndexOf("/");
+  return (i >= 0 ? cropPath.slice(0, i + 1) : "") + tileId + "_raw.png";
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { LABELS: LABELS, OUT_COLS: OUT_COLS, parseCSV: parseCSV, parseCSVObjects: parseCSVObjects,
+    csvField: csvField, toCSV: toCSV, isoLocal: isoLocal, mergeLabels: mergeLabels,
+    exportRows: exportRows, safeName: safeName, rawTwinPath: rawTwinPath };
+}
+</script>
+
+<script id="ui">
+"use strict";
+(function () {
+  var LS_LABELS = "solarcity.groups.v1";
+  var LS_NAME = "solarcity.labeller.v1";
+  var LS_OPTS = "solarcity.groups.opts.v1";
+  var KEYMAP = { o: "one", s: "separate", m: "mixed" };
+  var NICE = { one: "one installation", separate: "separate installations", mixed: "mixed (see note)" };
+
+  var params = new URLSearchParams(location.search);
+  var csvUrl = params.get("csv") || "/data/groups/items.csv";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var img = $("img"), stage = $("stage"), noteEl = $("note");
+
+  var all = [];          // all sample rows
+  var rows = [];         // visible rows
+  var idx = 0;
+  var labels = {};       // tile_id -> record
+  var notesDraft = {};   // tile_id -> note for tiles not yet labelled
+  var labeller = "";
+  var opts = { reserve: false, crisp: false };
+  var view = { raw: false, zoom: false, bright: 1 };
+  var twinCache = {};    // url -> true/false
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+  function save() {
+    if (!lsSet(LS_LABELS, JSON.stringify({ labels: labels, drafts: notesDraft }))) {
+      flash("Autosave failed (storage blocked?). Export CSV now.", true);
+    }
+  }
+  function load() {
+    try {
+      var s = JSON.parse(lsGet(LS_LABELS) || "null");
+      if (s && s.labels) { labels = s.labels; notesDraft = s.drafts || {}; }
+    } catch (e) { labels = {}; notesDraft = {}; }
+    labeller = lsGet(LS_NAME) || "";
+    try { var o = JSON.parse(lsGet(LS_OPTS) || "null"); if (o) { opts.reserve = !!o.reserve; opts.crisp = !!o.crisp; } } catch (e) {}
+  }
+
+  var flashT;
+  function flash(msg, bad) {
+    var f = $("flash");
+    f.textContent = msg; f.style.color = bad ? "var(--bad)" : "";
+    f.classList.add("on"); clearTimeout(flashT);
+    flashT = setTimeout(function () { f.classList.remove("on"); }, bad ? 3500 : 1400);
+  }
+
+  function urlFor(path) {
+    path = String(path || "").replace(/\\/g, "/").replace(/^\.?\//, "");
+    return "/" + path.split("/").map(encodeURIComponent).join("/");
+  }
+
+  function cur() { return rows[idx]; }
+
+  function rebuild(keepId) {
+    rows = all.filter(function (r) { return opts.reserve || String(r.reserve).trim() !== "1"; });
+    idx = 0;
+    if (keepId) for (var i = 0; i < rows.length; i++) if (rows[i].tile_id === keepId) { idx = i; break; }
+    render();
+  }
+
+  function checkTwin(url, cb) {
+    if (url in twinCache) { cb(twinCache[url]); return; }
+    var t = new Image();
+    t.onload = function () { twinCache[url] = true; cb(true); };
+    t.onerror = function () { twinCache[url] = false; cb(false); };
+    t.src = url;
+  }
+
+  function render() {
+    var r = cur();
+    var labelled = rows.filter(function (x) { var l = labels[x.tile_id]; return l && l.label; }).length;
+    $("hProg").textContent = labelled + " / " + rows.length;
+    $("progBar").style.width = rows.length ? (100 * labelled / rows.length) + "%" : "0";
+    $("progText").textContent = labelled + " of " + rows.length + " shown tiles labelled" +
+      (opts.reserve ? "" : " (reserve hidden)") + ". " + Object.keys(labels).length + " labels stored in this browser.";
+    $("iLabeller").textContent = labeller || "-";
+    $("bri").textContent = Math.round(view.bright * 100);
+    img.classList.toggle("crisp", opts.crisp);
+    img.style.filter = view.bright === 1 ? "" : "brightness(" + view.bright + ")";
+    stage.classList.toggle("zoomed", view.zoom);
+
+    if (!r) {
+      img.hidden = true; $("badge").hidden = true; $("viewtag").hidden = true;
+      $("empty").hidden = false;
+      if (all.length) $("empty").textContent = "No tiles to show. Try turning on \"include reserve\".";
+      ["hTile", "hStratum", "iLabel", "iBuilding", "iArea", "iLonLat", "iView"].forEach(function (k) { $(k).textContent = "-"; });
+      $("hPos").textContent = "0 / 0";
+      return;
+    }
+    $("empty").hidden = true;
+    $("hTile").textContent = r.tile_id;
+    $("hStratum").textContent = r.stratum || "-";
+    $("hPos").textContent = (idx + 1) + " / " + rows.length;
+    $("iBuilding").textContent = (r.object || "?") + ", " + (r.n_clicks || "?") + " clicks";
+    $("iArea").textContent = r.area_m2 || "-";
+    $("iLonLat").textContent = (r.easting || "?") + ", " + (r.northing || "?");
+
+    var rec = labels[r.tile_id];
+    var b = $("badge");
+    if (rec && rec.label) {
+      b.hidden = false; b.textContent = NICE[rec.label]; b.className = "l-" + rec.label;
+      $("iLabel").innerHTML = ""; var s = document.createElement("span");
+      s.className = "l-" + rec.label; s.textContent = rec.label + (rec.labeller ? " (" + rec.labeller + ")" : "");
+      $("iLabel").appendChild(s);
+    } else {
+      b.hidden = true; $("iLabel").textContent = "unlabelled";
+    }
+    if (document.activeElement !== noteEl) noteEl.value = rec ? (rec.note || "") : (notesDraft[r.tile_id] || "");
+
+    var annotated = urlFor(r.crop_path);
+    var raw = urlFor(rawTwinPath(String(r.crop_path).replace(/\\/g, "/"), r.tile_id));
+    var src = view.raw && twinCache[raw] ? raw : annotated;
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    img.hidden = false;
+    var vt = $("viewtag");
+    vt.hidden = false;
+    vt.textContent = (src === raw ? "raw" : "annotated") + (view.zoom ? "  2x" : "");
+    $("iView").textContent = src === raw ? "raw" : "annotated";
+    checkTwin(raw, function (ok) {
+      if (cur() !== r) return;
+      $("iView").textContent = (src === raw ? "raw" : "annotated") + (ok ? " (R toggles)" : " (no raw twin)");
+    });
+    // preload the next image
+    var nx = rows[idx + 1];
+    if (nx) { var p = new Image(); p.src = urlFor(nx.crop_path); }
+  }
+
+  img.addEventListener("error", function () {
+    var r = cur();
+    flash("Image not found: " + (r ? r.crop_path : ""), true);
+  });
+
+  function go(i) {
+    if (!rows.length) return;
+    idx = Math.max(0, Math.min(rows.length - 1, i));
+    view.raw = false;
+    render();
+    if (view.zoom) centreZoom();
+  }
+
+  function nextUnlabelled() {
+    for (var k = 1; k <= rows.length; k++) {
+      var j = (idx + k) % rows.length;
+      var l = labels[rows[j].tile_id];
+      if (!l || !l.label) return j;
+    }
+    return -1;
+  }
+
+  function setLabel(lab) {
+    var r = cur(); if (!r) return;
+    if (!labeller) { askName(); return; }
+    var prev = labels[r.tile_id];
+    var note = prev ? prev.note : (notesDraft[r.tile_id] || "");
+    if (document.activeElement === noteEl) note = noteEl.value;
+    labels[r.tile_id] = { tile_id: r.tile_id, easting: r.easting, northing: r.northing, label: lab, note: note,
+      labeller: labeller, timestamp: isoLocal() };
+    delete notesDraft[r.tile_id];
+    save();
+    flash(r.tile_id + ": " + NICE[lab]);
+    var j = nextUnlabelled();
+    if (j < 0) { render(); flash("All shown tiles are labelled. Export CSV."); }
+    else go(j);
+  }
+
+  function clearLabel() {
+    var r = cur(); if (!r || !labels[r.tile_id]) return;
+    var n = labels[r.tile_id].note;
+    if (n) notesDraft[r.tile_id] = n;
+    delete labels[r.tile_id];
+    save(); render(); flash("Label cleared");
+  }
+
+  function saveNote() {
+    var r = cur(); if (!r) return;
+    var v = noteEl.value;
+    var rec = labels[r.tile_id];
+    if (rec) {
+      if (rec.note !== v) { rec.note = v; rec.timestamp = isoLocal(); rec.labeller = labeller || rec.labeller; }
+    } else if (v) notesDraft[r.tile_id] = v; else delete notesDraft[r.tile_id];
+    save();
+    noteEl.blur();
+    flash(rec ? "Note saved" : "Note kept; it is written once you label this tile");
+    render();
+  }
+
+  function centreZoom() {
+    requestAnimationFrame(function () {
+      stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+      stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+    });
+  }
+
+  function saveOpts() { lsSet(LS_OPTS, JSON.stringify(opts)); }
+
+  // --- keyboard ---
+  document.addEventListener("keydown", function (e) {
+    if ($("modal").classList.contains("on")) return;
+    var t = e.target;
+    if (t === noteEl) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); saveNote(); }
+      else if (e.key === "Escape") { e.preventDefault(); var r = cur(); noteEl.value = r && labels[r.tile_id] ? labels[r.tile_id].note : (r ? notesDraft[r.tile_id] || "" : ""); noteEl.blur(); }
+      return; // never let note typing trigger labels
+    }
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (KEYMAP[k]) { e.preventDefault(); if (!e.repeat) setLabel(KEYMAP[k]); return; }
+    switch (k) {
+      case "ArrowLeft": case "Backspace": e.preventDefault(); go(idx - 1); break;
+      case "ArrowRight": e.preventDefault(); var j = nextUnlabelled(); if (j < 0) flash("No unlabelled tiles left"); else go(j); break;
+      case "t": e.preventDefault(); noteEl.focus(); break;
+      case "z": view.zoom = !view.zoom; render(); if (view.zoom) centreZoom(); break;
+      case "r":
+        var r = cur(); if (!r) break;
+        var raw = urlFor(rawTwinPath(String(r.crop_path).replace(/\\/g, "/"), r.tile_id));
+        checkTwin(raw, function (ok) {
+          if (!ok) { flash("No raw twin for this tile"); return; }
+          view.raw = !view.raw; render();
+        });
+        break;
+      case "+": case "=": view.bright = Math.min(3, Math.round((view.bright + 0.1) * 10) / 10); render(); break;
+      case "-": case "_": view.bright = Math.max(0.3, Math.round((view.bright - 0.1) * 10) / 10); render(); break;
+      case "p": opts.crisp = !opts.crisp; $("optCrisp").checked = opts.crisp; saveOpts(); render(); break;
+      case "Delete": clearLabel(); break;
+    }
+  });
+
+  $("optReserve").addEventListener("change", function () {
+    opts.reserve = this.checked; saveOpts(); this.blur(); var r = cur(); rebuild(r && r.tile_id);
+  });
+  $("optCrisp").addEventListener("change", function () { opts.crisp = this.checked; saveOpts(); this.blur(); render(); });
+
+  // --- export / import ---
+  $("btnExport").addEventListener("click", function () {
+    this.blur();
+    var out = exportRows(labels, all.map(function (r) { return r.tile_id; }));
+    if (!out.length) { flash("Nothing labelled yet", true); return; }
+    var csv = toCSV(OUT_COLS, out);
+    var d = new Date(), pad = function (x) { return (x < 10 ? "0" : "") + x; };
+    var name = "groups_" + safeName(labeller) + "_" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".csv";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    flash("Exported " + out.length + " rows to " + name + ". Save it into data/labels/.");
+  });
+
+  $("fileImport").addEventListener("change", function () {
+    var f = this.files && this.files[0]; var input = this;
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var p = parseCSVObjects(String(rd.result));
+      var missing = OUT_COLS.filter(function (c) { return p.header.indexOf(c) < 0; });
+      if (missing.length) { flash("Import failed, missing columns: " + missing.join(", "), true); input.value = ""; return; }
+      var m = mergeLabels(labels, p.rows);
+      labels = m.merged;
+      Object.keys(labels).forEach(function (id) { delete notesDraft[id]; });
+      save(); render();
+      flash("Imported: " + m.added + " new, " + m.updated + " newer, " + m.skipped + " older kept, " + m.invalid + " invalid");
+      input.value = "";
+    };
+    rd.onerror = function () { flash("Could not read file", true); };
+    rd.readAsText(f);
+  });
+
+  // --- labeller name ---
+  function askName() {
+    $("nameInput").value = labeller;
+    $("modal").classList.add("on");
+    setTimeout(function () { $("nameInput").focus(); }, 0);
+  }
+  $("nameForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("nameInput").value.trim();
+    if (!v) return;
+    labeller = v; lsSet(LS_NAME, v);
+    $("modal").classList.remove("on"); $("nameInput").blur();
+    render();
+  });
+  $("iLabeller").addEventListener("click", function (e) { e.preventDefault(); askName(); });
+
+  // --- start ---
+  load();
+  $("optReserve").checked = opts.reserve;
+  $("optCrisp").checked = opts.crisp;
+  if (!labeller) askName();
+  $("srcText").textContent = "Sample: " + csvUrl;
+
+  fetch(csvUrl, { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.text();
+  }).then(function (text) {
+    var p = parseCSVObjects(text);
+    var need = ["tile_id", "easting", "northing", "crop_path"];
+    var miss = need.filter(function (c) { return p.header.indexOf(c) < 0; });
+    if (miss.length) throw new Error("sample is missing columns: " + miss.join(", "));
+    all = p.rows.filter(function (r) { return r.tile_id && r.tile_id.trim(); });
+    all.forEach(function (r) { r.tile_id = r.tile_id.trim(); });
+    $("srcText").textContent = "Sample: " + csvUrl + " (" + all.length + " rows, " +
+      all.filter(function (r) { return String(r.reserve).trim() === "1"; }).length + " reserve)";
+    rebuild(null);
+    var j = rows.length && labels[rows[0].tile_id] ? nextUnlabelled() : 0;
+    if (j > 0) go(j);
+  }).catch(function (err) {
+    $("empty").textContent = "Could not load " + csvUrl + ": " + err.message +
+      ". Serve the repo root with python -m http.server and open http://localhost:8000/tools/label/ " +
+      "(or add ?csv=/tools/label/mock/sample.csv to test with the mock).";
+  });
+})();
+</script>
+</body>
+</html>

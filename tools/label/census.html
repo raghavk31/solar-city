@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar City Census</title>
+<style>
+  :root {
+    --bg: #111317; --panel: #1a1d23; --line: #2c313a; --text: #e6e8eb; --muted: #8b929c;
+    --accent: #f2b33d; --pv: #4f8cff; --wh: #f97316; --unsure: #c084fc; --done: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr;
+    grid-template-areas: "top top" "stage side";
+  }
+  header {
+    grid-area: top; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+    padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .meta { color: var(--muted); }
+  header .meta b { color: var(--text); }
+  header .spacer { flex: 1; }
+  button {
+    background: #262a32; color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer;
+  }
+  button:hover { border-color: var(--muted); }
+  #stage { grid-area: stage; position: relative; overflow: auto; background: #000; min-height: 0; }
+  #wrap { position: relative; margin: 0 auto; }
+  #img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  #ov { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  #badge {
+    position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 4px;
+    font-weight: 700; background: rgba(0,0,0,.7); pointer-events: none; z-index: 2;
+  }
+  aside { grid-area: side; border-left: 1px solid var(--line); background: var(--panel); padding: 10px 12px; overflow: auto; }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 6px; }
+  kbd { background: #262a32; border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; font-size: 12px; }
+  table.keys td { padding: 2px 4px; vertical-align: top; }
+  .tool { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .bar { height: 6px; background: #262a32; border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--done); width: 0; }
+  textarea { width: 100%; min-height: 54px; background: #0e1014; color: var(--text); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+  #flash { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #262a32; border: 1px solid var(--line); padding: 6px 12px; border-radius: 4px; display: none; z-index: 5; }
+  .hint { color: var(--muted); font-size: 12px; }
+  #err { color: #ef4444; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Solar City census</h1>
+  <span class="meta">cell <b id="mCell">-</b> (<span id="mIdx">0</span>/<span id="mTot">0</span>)</span>
+  <span class="meta">done <b id="mDone">0</b></span>
+  <span class="meta">PV <b id="mPV">0</b> · water heater <b id="mWH">0</b> · unsure <b id="mU">0</b></span>
+  <span class="meta">labeller <b id="mWho">-</b></span>
+  <span class="spacer"></span>
+  <button id="btnExport">Export CSV</button>
+  <button id="btnImport">Import CSV</button>
+  <input type="file" id="fileIn" accept=".csv" multiple style="display:none">
+</header>
+<div id="stage">
+  <div id="badge"></div>
+  <div id="wrap"><img id="img" alt=""><canvas id="ov"></canvas></div>
+</div>
+<aside>
+  <div class="bar"><div id="prog"></div></div>
+  <h2>Tool</h2>
+  <div id="toolName"></div>
+  <h2>Keys and mouse</h2>
+  <table class="keys">
+    <tr><td>click</td><td>mark one object with the current tool</td></tr>
+    <tr><td>right-click</td><td>remove the nearest mark</td></tr>
+    <tr><td><kbd>1</kbd></td><td><span class="tool" style="background:var(--pv)"></span>tool: solar PV array</td></tr>
+    <tr><td><kbd>2</kbd></td><td><span class="tool" style="background:var(--wh)"></span>tool: solar water heater</td></tr>
+    <tr><td><kbd>3</kbd></td><td><span class="tool" style="background:var(--unsure)"></span>tool: unsure</td></tr>
+    <tr><td></td><td class="hint">each new cell starts on PV</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>cell finished, go to next unfinished cell</td></tr>
+    <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>previous / next cell</td></tr>
+    <tr><td><kbd>Z</kbd></td><td>zoom 2x (scroll to move)</td></tr>
+    <tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>brightness</td></tr>
+    <tr><td><kbd>T</kbd></td><td>note for this cell (Enter saves)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>undo last mark</td></tr>
+  </table>
+  <h2>Rules</h2>
+  <div class="hint">
+    One click per array: a group of panels on one roof is one PV object. Two separate groups on
+    one roof are two objects. Click near the middle of each.<br><br>
+    Only objects whose middle lies <b>inside the yellow square</b> count. The strip outside it
+    belongs to the neighbouring cell and is there for context.<br><br>
+    Press Space even when a cell is empty: "looked, found nothing" is data, "not looked at" is not.<br><br>
+    PV = dark blue or black panels with a cell grid. Water heater = a smaller flat-plate
+    collector, usually with a cylindrical tank on top or beside it.
+  </div>
+  <h2>Cell note</h2>
+  <textarea id="note" placeholder="T to focus, Enter to save"></textarea>
+  <p class="hint">Marks save in this browser as you go. Export regularly and put the CSV in <code>data/labels/</code>.</p>
+</aside>
+<div id="flash"></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var STORE = "solarcity_census_v1";
+  var TOOLS = { pv: "#4f8cff", water_heater: "#f97316", unsure: "#c084fc" };
+  var TOOLNAME = { pv: "solar PV array", water_heater: "solar water heater", unsure: "unsure" };
+
+  var grid = [], idx = 0, tool = "pv", zoom = false, bright = 1;
+  var state = { who: "", cells: {}, objs: [] };   // cells[cell_id] = {done, note, ts}; objs = [{id, cell_id, object, px_x, px_y, ts}]
+
+  function flash(msg) { var f = $("flash"); f.textContent = msg; f.style.display = "block"; clearTimeout(flash.t); flash.t = setTimeout(function () { f.style.display = "none"; }, 1600); }
+  function nowISO() {
+    var d = new Date(), off = -d.getTimezoneOffset(), s = off >= 0 ? "+" : "-", a = Math.abs(off);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) + s + p(Math.floor(a / 60)) + ":" + p(a % 60);
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { flash("Could not autosave: export now"); } }
+  function load() { try { var s = localStorage.getItem(STORE); if (s) state = JSON.parse(s); } catch (e) {} }
+
+  // --- CSV ---
+  function parseCSV(text) {
+    text = text.replace(/^﻿/, "");
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      else f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    rows = rows.filter(function (r) { return !(r.length === 1 && r[0] === ""); });
+    var head = rows.shift() || [];
+    return rows.map(function (r) { var o = {}; head.forEach(function (h, j) { o[h.trim()] = r[j] === undefined ? "" : r[j]; }); return o; });
+  }
+  function esc(v) { v = v === undefined || v === null ? "" : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function toCSV(head, rows) { return "﻿" + [head.join(",")].concat(rows.map(function (r) { return head.map(function (h) { return esc(r[h]); }).join(","); })).join("\r\n") + "\r\n"; }
+  function download(name, text) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+  // --- geometry ---
+  function geo(r) {
+    var px = +r.px_m, n = +r.img_px;
+    return { px: px, n: n, minx: +r.img_minx, maxy: +r.img_maxy,
+      c0x: (+r.core_minx - +r.img_minx) / px, c1x: (+r.core_maxx - +r.img_minx) / px,
+      c0y: (+r.img_maxy - +r.core_maxy) / px, c1y: (+r.img_maxy - +r.core_miny) / px };
+  }
+  function inCore(g, x, y) { return x >= g.c0x && x < g.c1x && y >= g.c0y && y < g.c1y; }
+  function cur() { return grid[idx]; }
+  function objsIn(cid) { return state.objs.filter(function (o) { return o.cell_id === cid; }); }
+
+  // --- rendering ---
+  function fit() {
+    var st = $("stage"), r = cur(); if (!r) return;
+    var side = Math.min(st.clientWidth, st.clientHeight) - 4;
+    if (zoom) side *= 2;
+    $("wrap").style.width = side + "px"; $("wrap").style.height = side + "px";
+    var cv = $("ov"); cv.width = side; cv.height = side;
+    draw();
+  }
+  function draw() {
+    var r = cur(); if (!r) return;
+    var g = geo(r), cv = $("ov"), ctx = cv.getContext("2d"), k = cv.width / g.n;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    objsIn(r.cell_id).forEach(function (o) {
+      var x = o.px_x * k, y = o.px_y * k;
+      ctx.beginPath(); ctx.arc(x, y, 11, 0, 2 * Math.PI);
+      ctx.lineWidth = 3; ctx.strokeStyle = TOOLS[o.object] || "#fff"; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fillStyle = TOOLS[o.object] || "#fff"; ctx.fill();
+    });
+    $("img").style.filter = "brightness(" + bright + ")";
+  }
+  function stats() {
+    var done = 0; grid.forEach(function (r) { if (state.cells[r.cell_id] && state.cells[r.cell_id].done) done++; });
+    var c = { pv: 0, water_heater: 0, unsure: 0 }; state.objs.forEach(function (o) { c[o.object] = (c[o.object] || 0) + 1; });
+    $("mDone").textContent = done + "/" + grid.length; $("mPV").textContent = c.pv; $("mWH").textContent = c.water_heater; $("mU").textContent = c.unsure;
+    $("prog").style.width = (grid.length ? 100 * done / grid.length : 0) + "%";
+  }
+  function render() {
+    var r = cur(); if (!r) return;
+    $("mCell").textContent = r.cell_id; $("mIdx").textContent = idx + 1; $("mTot").textContent = grid.length;
+    var st = state.cells[r.cell_id];
+    $("badge").textContent = st && st.done ? "finished" : "not finished"; $("badge").style.color = st && st.done ? "var(--done)" : "var(--muted)";
+    $("note").value = st && st.note ? st.note : "";
+    $("toolName").innerHTML = '<span class="tool" style="background:' + TOOLS[tool] + '"></span>' + TOOLNAME[tool];
+    var img = $("img"), src = "/" + String(r.crop_path).replace(/\\/g, "/").replace(/^\//, "");
+    if (img.getAttribute("src") !== src) { img.onload = fit; img.onerror = function () { flash("Image missing: " + src); }; img.src = src; } else fit();
+    stats();
+    try { localStorage.setItem(STORE + "_idx", String(idx)); } catch (e) {}
+  }
+  // every new cell starts on the PV tool, so a forgotten water-heater tool cannot carry over
+  function go(i) { if (i < 0 || i >= grid.length) return; if (i !== idx) tool = "pv"; idx = i; render(); }
+  function nextUnfinished() { for (var k = 1; k <= grid.length; k++) { var j = (idx + k) % grid.length; var s = state.cells[grid[j].cell_id]; if (!s || !s.done) return j; } return -1; }
+
+  // --- marking ---
+  function evPos(e) {
+    var r = cur(), g = geo(r), b = $("ov").getBoundingClientRect();
+    return { x: (e.clientX - b.left) / b.width * g.n, y: (e.clientY - b.top) / b.height * g.n, g: g };
+  }
+  $("ov").addEventListener("click", function (e) {
+    var r = cur(); if (!r) return;
+    var p = evPos(e);
+    if (!inCore(p.g, p.x, p.y)) { flash("Outside the yellow square: mark it in the neighbouring cell"); return; }
+    state.objs.push({ id: Date.now() + "_" + Math.random().toString(36).slice(2, 7), cell_id: r.cell_id, object: tool,
+      px_x: Math.round(p.x * 10) / 10, px_y: Math.round(p.y * 10) / 10, ts: nowISO() });
+    save(); draw(); stats();
+  });
+  $("ov").addEventListener("contextmenu", function (e) {
+    e.preventDefault(); var r = cur(); if (!r) return;
+    var p = evPos(e), best = -1, bd = 1e9;
+    state.objs.forEach(function (o, i) { if (o.cell_id !== r.cell_id) return; var d = Math.hypot(o.px_x - p.x, o.px_y - p.y); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0 && bd < 40) { state.objs.splice(best, 1); save(); draw(); stats(); } else flash("No mark near there");
+  });
+
+  // --- keys ---
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t === $("note")) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); var r = cur(); var s = state.cells[r.cell_id] || {}; s.note = $("note").value; s.ts = nowISO(); state.cells[r.cell_id] = s; save(); $("note").blur(); flash("Note saved"); }
+      else if (e.key === "Escape") { $("note").blur(); }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+      e.preventDefault(); var r2 = cur();
+      for (var i = state.objs.length - 1; i >= 0; i--) if (state.objs[i].cell_id === r2.cell_id) { state.objs.splice(i, 1); save(); draw(); stats(); flash("Undone"); return; }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    switch (k) {
+      case "1": tool = "pv"; render(); break;
+      case "2": tool = "water_heater"; render(); break;
+      case "3": tool = "unsure"; render(); break;
+      case " ": e.preventDefault(); if (e.repeat) break;
+        var r3 = cur(), s3 = state.cells[r3.cell_id] || {}; s3.done = true; s3.ts = nowISO(); state.cells[r3.cell_id] = s3; save();
+        var j = nextUnfinished(); if (j < 0) { render(); flash("All cells finished. Export now."); } else go(j); break;
+      case "ArrowRight": e.preventDefault(); go(idx + 1); break;
+      case "ArrowLeft": e.preventDefault(); go(idx - 1); break;
+      case "z": zoom = !zoom; fit(); break;
+      case "+": case "=": bright = Math.min(3, Math.round((bright + 0.1) * 10) / 10); draw(); break;
+      case "-": case "_": bright = Math.max(0.3, Math.round((bright - 0.1) * 10) / 10); draw(); break;
+      case "t": e.preventDefault(); $("note").focus(); break;
+    }
+  });
+  window.addEventListener("resize", fit);
+
+  // --- export / import ---
+  // One CSV holds both kinds of record: "mark" rows (one per object) and "cell" rows
+  // (one per visited cell, so "looked, found nothing" is kept).
+  var HEAD = ["record", "cell_id", "object", "px_x", "px_y", "easting", "northing", "status", "note", "labeller", "timestamp"];
+  $("btnExport").addEventListener("click", function () {
+    this.blur();
+    var byId = {}; grid.forEach(function (r) { byId[r.cell_id] = r; });
+    var rows = state.objs.map(function (o) {
+      var r = byId[o.cell_id], g = r ? geo(r) : null;
+      return { record: "mark", cell_id: o.cell_id, object: o.object, px_x: o.px_x, px_y: o.px_y,
+        easting: g ? (g.minx + o.px_x * g.px).toFixed(2) : "", northing: g ? (g.maxy - o.px_y * g.px).toFixed(2) : "",
+        labeller: state.who, timestamp: o.ts };
+    });
+    Object.keys(state.cells).forEach(function (cid) { var s = state.cells[cid];
+      rows.push({ record: "cell", cell_id: cid, status: s.done ? "done" : "open", note: s.note || "", labeller: state.who, timestamp: s.ts || "" }); });
+    var tag = (state.who || "anon").replace(/[^A-Za-z0-9_-]/g, "_") + "_" + nowISO().slice(0, 10);
+    download("census_" + tag + ".csv", toCSV(HEAD, rows));
+  });
+  $("btnImport").addEventListener("click", function () { this.blur(); $("fileIn").click(); });
+  $("fileIn").addEventListener("change", function () {
+    Array.prototype.forEach.call(this.files, function (file) {
+      var rd = new FileReader();
+      rd.onload = function () {
+        var rows = parseCSV(rd.result);
+        if (!rows.length || !("record" in rows[0])) { flash("Not a census CSV"); return; }
+        var seen = {}; state.objs.forEach(function (o) { seen[o.cell_id + "|" + o.px_x + "|" + o.px_y + "|" + o.object] = 1; });
+        var nm = 0, nc = 0;
+        rows.forEach(function (r) {
+          if (r.record === "mark" && TOOLS[r.object]) {
+            var key = r.cell_id + "|" + (+r.px_x) + "|" + (+r.px_y) + "|" + r.object;
+            if (seen[key]) return; seen[key] = 1; nm++;
+            state.objs.push({ id: "imp_" + nm + "_" + Date.now(), cell_id: r.cell_id, object: r.object, px_x: +r.px_x, px_y: +r.px_y, ts: r.timestamp });
+          } else if (r.record === "cell") {
+            var s = state.cells[r.cell_id];
+            if (!s || !s.ts || (r.timestamp && r.timestamp > s.ts)) { state.cells[r.cell_id] = { done: r.status === "done", note: r.note, ts: r.timestamp }; nc++; }
+          }
+        });
+        save(); render(); flash("Imported " + nm + " marks, " + nc + " cells");
+      };
+      rd.readAsText(file);
+    });
+    this.value = "";
+  });
+
+  // --- start ---
+  load();
+  if (!state.who) { state.who = (prompt("Your name (for the labeller column):") || "").trim() || "anon"; save(); }
+  $("mWho").textContent = state.who;
+  var csvUrl = new URLSearchParams(location.search).get("csv") || "/data/census/grid.csv";
+  fetch(csvUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+    grid = parseCSV(t).filter(function (r) { return r.cell_id; });
+    if (!grid.length) throw new Error("empty grid");
+    var saved = 0; try { saved = parseInt(localStorage.getItem(STORE + "_idx") || "0", 10) || 0; } catch (e) {}
+    go(Math.min(saved, grid.length - 1));
+  }).catch(function (e) {
+    $("stage").innerHTML = '<div id="err">Could not load ' + csvUrl + " (" + e.message + "). Run <code>python -m http.server</code> from the repo root and open /tools/label/census.html.</div>";
+  });
+})();
+</script>
+</body>
+</html>

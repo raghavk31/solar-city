@@ -1,0 +1,20 @@
+# Learning track (notebooks/learn). Python 3.11, project venv at .venv.
+# On a GPU machine install torch from the CUDA index first:
+#   uv pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+ipykernel==7.4.0
+jupyter==1.1.1
+matplotlib==3.11.2
+nbconvert==7.17.2
+numpy==2.4.6
+pillow==13.0.0
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+# analysis and tests (src/evaluate.py, src/verify.py, tests/)
+geopandas==1.2.0
+opencv-python-headless==5.1.0.95
+playwright==1.65.2
+pytest==9.2.0
+rasterio==1.4.4
+scipy==1.17.1
+shapely==2.2.0
+segmentation-models-pytorch==0.6.0

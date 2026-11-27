@@ -1,0 +1,4 @@
+tile_id,easting,northing,area_m2,n_runs,members,crop_path
+v_0001,46001.5,182701.5,12.3,2,nrel_0p30:1;roofpedia_0p30_raw:11,data/public/jiang2021/PV01/PV01_Rooftop_Brick/PV01_324942_1203839.bmp
+v_0002,46002.5,182702.5,12.3,2,nrel_0p30:2;roofpedia_0p30_raw:12,data/public/jiang2021/PV01/PV01_Rooftop_Brick/PV01_324942_1203842.bmp
+v_0003,46003.5,182703.5,12.3,2,nrel_0p30:3;roofpedia_0p30_raw:13,data/public/jiang2021/PV01/PV01_Rooftop_Brick/PV01_324951_1203793.bmp
