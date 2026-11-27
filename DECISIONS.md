@@ -308,3 +308,13 @@ else). Deployed from commit 80d04e2. `vercel link` wrote site/.env.local with an
 it was deleted before deploying and site/.vercelignore now excludes .env*, .gitignore and
 .vercel, so none of them are served (checked: 404). Repo link on the page is still a
 placeholder until the repo is public.
+
+## 2026-11-28: public GitHub repo
+Owner's choices: public repo; labels at 40 m cell level only; CLAUDE.md and email drafts
+excluded. src/export_public.py builds the public copy in ../solar-city-public with its own
+git history (so withheld files never reach GitHub), writes data/public_labels/
+(installations, census_cells, rooftop_sample_labels, checked_detections: no coordinates,
+no building ids) and fails if any public CSV carries coordinate columns. Public commits use
+the GitHub noreply address. Code MIT, labels and text CC BY 4.0.
+https://github.com/raghavk31/solar-city. Results page now links to it.
+To update the public repo: run export_public.py, then commit and push in ../solar-city-public.
