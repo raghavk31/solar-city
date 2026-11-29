@@ -1,0 +1,19 @@
+arm,fold,range,threshold,val_f1,test_f1,precision,found,recall,new
+PV01 only,A,old range,0.95,0.8,0.617,,,,
+PV01 only,A,extended range,0.985,0.889,0.666,,,,
+Vijayawada only,A,old range,0.95,0.8,0.631,,,,
+Vijayawada only,A,extended range,0.95,0.8,0.631,,,,
+PV01 then Vijayawada,A,old range,0.9,0.889,0.725,,,,
+PV01 then Vijayawada,A,extended range,0.9,0.889,0.725,,,,
+PV01 only,B,old range,0.45,0.632,0.59,,,,
+PV01 only,B,extended range,0.999,0.755,0.651,,,,
+Vijayawada only,B,old range,0.9,0.594,0.533,,,,
+Vijayawada only,B,extended range,0.98,0.755,0.483,,,,
+PV01 then Vijayawada,B,old range,0.95,0.845,0.609,,,,
+PV01 then Vijayawada,B,extended range,0.95,0.845,0.609,,,,
+PV01 only,combined,old range,,,0.603,0.53,42/60,0.7,26
+PV01 only,combined,extended range,,,0.667,0.705,38/60,0.633,10
+Vijayawada only,combined,old range,,,0.598,0.531,41/60,0.683,28
+Vijayawada only,combined,extended range,,,0.581,0.525,39/60,0.65,26
+PV01 then Vijayawada,combined,old range,,,0.682,0.68,41/60,0.683,11
+PV01 then Vijayawada,combined,extended range,,,0.682,0.68,41/60,0.683,11

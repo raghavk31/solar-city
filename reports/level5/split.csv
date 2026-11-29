@@ -1,0 +1,7 @@
+fold,role,cells,installations
+A,train,370,20
+A,val,141,6
+A,test,542,34
+B,train,424,27
+B,val,118,7
+B,test,511,26

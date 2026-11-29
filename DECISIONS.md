@@ -318,3 +318,73 @@ no building ids) and fails if any public CSV carries coordinate columns. Public 
 the GitHub noreply address. Code MIT, labels and text CC BY 4.0.
 https://github.com/raghavk31/solar-city. Results page now links to it.
 To update the public repo: run export_public.py, then commit and push in ../solar-city-public.
+
+## 2026-11-28: Level 5 (domain adaptation on the study site) started
+Allowed now: zero-shot numbers are frozen in reports/PHASE4_results.md and reports/eval/
+(not to be modified by Level 5). Design:
+- Labels are clicks, not masks, so Level 5 trains a patch classifier (PV in patch or not)
+  at 0.3 m per pixel, the zero-shot scale, and slides it over the test area to make a
+  probability raster scored by src/evaluate.py against the same census.
+- Strict spatial split: the checkerboard halves from src/heldout.py; train on one half,
+  test on the other, then swap. No test-half pixel, click or check label is used in
+  training or model selection (validation is carved from the training half).
+- Hard negatives: checked false-positive detections (dark roofs, sheet roofs, tarpaulins)
+  from the training half only.
+- Arms: PV01-only (zero-shot), Vijayawada-only, PV01 then Vijayawada; ImageNet ResNet18.
+- New detections that match no census click and were never checked count as false
+  positives (precision is a lower bound), reported separately.
+Outputs in notebooks/learn/level5_* and reports/level5/; nothing in reports/eval changes.
+
+## 2026-11-28: Level 5 results and two robustness checks
+Level 5 ran (notebooks/learn/level5_domain_adaptation.ipynb, reports/level5/results.md).
+Combined test F1: fine-tuned (PV01 then Vijayawada) 0.682, PV01 only 0.603, Vijayawada only
+0.598, best zero-shot 0.363. Two checks (src/level5_checks.py):
+- Five of six validation thresholds sat at the top of the 0.05 to 0.95 sweep. Extending it to
+  0.999 leaves the fine-tuned model unchanged, raises PV01 only to 0.667 and lowers Vijayawada
+  only to 0.581. The headline table keeps the original range; the check is reported beside it.
+- The trained models' map has 2.4 m pixels. Coarsening the zero-shot maps to 2.4 m changes F1
+  from 0.261 to 0.247 (NREL) and 0.363 to 0.423 (Roofpedia). Coarsening explains a small part
+  of the gap. The check also showed that object-level scoring does not penalise huge objects
+  (a coarsened map at threshold 0.05 merges into site-sized blobs with recall 1.0), so
+  threshold sweeps keep starting at each run's reference threshold.
+Unchecked new detections (11 to 28 per trained model) still need the owner's check;
+trained-model precision is a lower bound until then.
+
+## 2026-11-28: owner check of the Level 5 models' new detections
+The trained models' detections that match no census click and no checked item (65 across
+three arms and two folds, at the lower of each model's two thresholds) were merged within
+3 m into 49 items (data/verify/level5_items.csv, crops in data/verify/crops_level5/) for the
+owner to check in tools/label/verify.html?set=level5, which keeps its own browser storage and
+exports verify_items_level5_<name>_<date>.csv. src/level5_verify.py rescore then scores the
+test halves with those checks (reports/level5/results_checked.csv). The checks are read only
+when re-scoring (level5_data.load_labels(include_level5=True)); training and the committed
+notebook never see them. The items file has coordinates and is excluded from the public export.
+Owner's check done (verify_items_level5_raghav_2026-11-28.csv, 49 items: 6 PV, 3 unsure, 40 not
+PV). Re-scored combined F1: fine-tuned 0.744 (precision 0.816), PV01 only 0.660, Vijayawada only
+0.655, best zero-shot 0.363. reports/level5/results.md updated; the original table is kept above
+the checked one.
+
+## 2026-11-29: Level 5 repeated over five seeds (src/level5_seeds.py)
+Why: the Level 5 comparison rested on one training run per arm, and a second seed moved test F1
+by up to 0.12, more than the gap between two of the arms. Design, fixed before any result:
+- Seeds 0 to 4. Only the training randomness changes (head initialisation, batch order,
+  rotations and flips); split, patch sets (seed 0), steps, learning rates and threshold rule are
+  as in the notebook. The fine-tuned arm of seed s starts from the PV01 model of seed s (in the
+  notebook, the seed 1 rerun reused the seed 0 PV01 model; here PV01 varies too).
+- Seed 0 is retrained and must reproduce the committed numbers (a determinism check).
+- Headline: mean, standard deviation and range of combined test F1 per arm over the five seeds,
+  thresholds from the original range; the extended range reported beside it. Also: in how many
+  seeds the fine-tuned arm beats each other arm.
+- New detections from seeds 1 to 4 that match no census click and no checked item go to the
+  owner (tools/label/verify.html?set=level5seeds) before scoring. The checks are read only when
+  scoring, never in training or threshold choice. Items file has coordinates: excluded from git
+  crops and from the public export.
+Result (owner checked all 87 new places: no PV; 29 vegetation, 28 dark, 15 sheet, 8 unsure,
+6 tarpaulin, 1 water heater). Seed 0 reproduced exactly. Mean combined F1 over 5 seeds: PV01 only
+0.664 (SD 0.041), Vijayawada only 0.705 (0.037), fine-tuned 0.734 (0.047). Fine-tuned beats PV01
+only in 5 of 5 seeds, Vijayawada only in 3 of 5; block bootstrap 95% interval of the difference
+-0.001 to 0.142 and -0.021 to 0.081. Small installations found: 6.4, 8.4, 12.0 of 24.
+The seed 0 readings that local labels mainly bought precision and that the fine-tuned model
+flags no dark roofs do not hold over five seeds; WRITEUP section 7, the site and
+reports/level5/results.md now report the five-seed means. New: water-heater false positives rise
+with the trained models (1.4, 2.4, 4.2 per run; zero-shot 0 at default thresholds).

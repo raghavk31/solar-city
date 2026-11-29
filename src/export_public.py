@@ -39,7 +39,9 @@ EXCLUDE_FILES = {
     "data/groups/items2.csv",
     "data/verify/items.csv",
 }
-EXCLUDE_GLOBS = ["reports/*email_draft*.md", "data/verify/runs/*_candidates.csv"]
+EXCLUDE_GLOBS = ["reports/*email_draft*.md", "data/verify/runs/*_candidates.csv",
+                 "data/verify/level5_items.csv", "data/labels/verify_items_level5_*.csv",
+                 "data/verify/level5seeds_items.csv", "data/labels/verify_items_level5seeds_*.csv"]
 COORD_HEADERS = ("easting", "northing", "lon", "lat", "members")
 
 

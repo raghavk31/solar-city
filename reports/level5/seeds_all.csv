@@ -1,0 +1,91 @@
+seed,arm,range,fold,threshold,precision,found,installations,recall,f1,new_unchecked,small_found,small,fp_by_category
+0,PV01 only,old range,A,0.95,0.633,24,34,0.706,0.668,0,2,11,"{""dark_surface"": 1, ""sheet_roof"": 3, ""vegetation_ground"": 5, ""water_heater"": 2}"
+0,PV01 only,extended range,A,0.985,0.731,24,34,0.706,0.718,1,2,11,"{""sheet_roof"": 3, ""vegetation_ground"": 2, ""water_heater"": 1}"
+0,Vijayawada only,old range,A,0.95,0.61,28,34,0.824,0.701,0,5,11,"{""dark_surface"": 3, ""sheet_roof"": 5, ""tank"": 1, ""tarpaulin"": 1, ""vegetation_ground"": 5, ""water_heater"": 1}"
+0,Vijayawada only,extended range,A,0.95,0.61,28,34,0.824,0.701,0,5,11,"{""dark_surface"": 3, ""sheet_roof"": 5, ""tank"": 1, ""tarpaulin"": 1, ""vegetation_ground"": 5, ""water_heater"": 1}"
+0,PV01 then Vijayawada,old range,A,0.9,0.767,27,34,0.794,0.78,0,4,11,"{""sheet_roof"": 2, ""vegetation_ground"": 2, ""water_heater"": 3}"
+0,PV01 then Vijayawada,extended range,A,0.9,0.767,27,34,0.794,0.78,0,4,11,"{""sheet_roof"": 2, ""vegetation_ground"": 2, ""water_heater"": 3}"
+0,PV01 only,old range,B,0.45,0.618,18,26,0.692,0.653,0,7,13,"{""dark_surface"": 2, ""sheet_roof"": 5, ""tarpaulin"": 1, ""vegetation_ground"": 4, ""water_heater"": 1}"
+0,PV01 only,extended range,B,0.999,1.0,14,26,0.538,0.7,0,3,13,{}
+0,Vijayawada only,old range,B,0.9,0.667,13,26,0.5,0.571,1,3,13,"{""dark_surface"": 2, ""sheet_roof"": 4}"
+0,Vijayawada only,extended range,B,0.98,0.688,11,26,0.423,0.524,1,2,13,"{""dark_surface"": 2, ""sheet_roof"": 2}"
+0,PV01 then Vijayawada,old range,B,0.95,0.85,14,26,0.538,0.659,0,4,13,"{""other"": 1, ""sheet_roof"": 2}"
+0,PV01 then Vijayawada,extended range,B,0.95,0.85,14,26,0.538,0.659,0,4,13,"{""other"": 1, ""sheet_roof"": 2}"
+1,PV01 only,old range,A,0.95,0.857,23,34,0.676,0.756,0,1,11,"{""sheet_roof"": 1, ""vegetation_ground"": 1, ""water_heater"": 1}"
+1,PV01 only,extended range,A,0.985,0.905,23,34,0.676,0.774,0,1,11,"{""sheet_roof"": 1, ""water_heater"": 1}"
+1,Vijayawada only,old range,A,0.15,0.667,29,34,0.853,0.748,0,6,11,"{""dark_surface"": 3, ""sheet_roof"": 2, ""tank"": 1, ""vegetation_ground"": 4, ""water_heater"": 3}"
+1,Vijayawada only,extended range,A,0.15,0.667,29,34,0.853,0.748,0,6,11,"{""dark_surface"": 3, ""sheet_roof"": 2, ""tank"": 1, ""vegetation_ground"": 4, ""water_heater"": 3}"
+1,PV01 then Vijayawada,old range,A,0.95,0.857,27,34,0.794,0.824,0,4,11,"{""vegetation_ground"": 1, ""water_heater"": 3}"
+1,PV01 then Vijayawada,extended range,A,0.95,0.857,27,34,0.794,0.824,0,4,11,"{""vegetation_ground"": 1, ""water_heater"": 3}"
+1,PV01 only,old range,B,0.3,0.7,18,26,0.692,0.696,0,7,13,"{""dark_surface"": 1, ""sheet_roof"": 6, ""tarpaulin"": 1, ""vegetation_ground"": 1}"
+1,PV01 only,extended range,B,0.999,1.0,13,26,0.5,0.667,0,2,13,{}
+1,Vijayawada only,old range,B,0.9,0.944,14,26,0.538,0.686,0,4,13,"{""sheet_roof"": 1}"
+1,Vijayawada only,extended range,B,0.9,0.944,14,26,0.538,0.686,0,4,13,"{""sheet_roof"": 1}"
+1,PV01 then Vijayawada,old range,B,0.8,0.84,19,26,0.731,0.782,0,9,13,"{""sheet_roof"": 1, ""tarpaulin"": 1, ""vegetation_ground"": 1, ""water_heater"": 1}"
+1,PV01 then Vijayawada,extended range,B,0.8,0.84,19,26,0.731,0.782,0,9,13,"{""sheet_roof"": 1, ""tarpaulin"": 1, ""vegetation_ground"": 1, ""water_heater"": 1}"
+2,PV01 only,old range,A,0.95,0.581,23,34,0.676,0.625,0,1,11,"{""dark_surface"": 5, ""sheet_roof"": 4, ""tarpaulin"": 1, ""vegetation_ground"": 2, ""water_heater"": 1}"
+2,PV01 only,extended range,A,0.975,0.704,23,34,0.676,0.69,0,1,11,"{""dark_surface"": 4, ""sheet_roof"": 2, ""vegetation_ground"": 1, ""water_heater"": 1}"
+2,Vijayawada only,old range,A,0.6,0.694,28,34,0.824,0.753,0,5,11,"{""dark_surface"": 2, ""sheet_roof"": 2, ""vegetation_ground"": 3, ""water_heater"": 4}"
+2,Vijayawada only,extended range,A,0.6,0.694,28,34,0.824,0.753,0,5,11,"{""dark_surface"": 2, ""sheet_roof"": 2, ""vegetation_ground"": 3, ""water_heater"": 4}"
+2,PV01 then Vijayawada,old range,A,0.45,0.574,30,34,0.882,0.696,0,7,11,"{""dark_surface"": 6, ""sheet_roof"": 4, ""tank"": 1, ""vegetation_ground"": 4, ""water_heater"": 5}"
+2,PV01 then Vijayawada,extended range,A,0.985,0.613,22,34,0.647,0.63,1,3,11,"{""dark_surface"": 2, ""sheet_roof"": 2, ""vegetation_ground"": 3, ""water_heater"": 4}"
+2,PV01 only,old range,B,0.75,0.6,15,26,0.577,0.588,0,4,13,"{""dark_surface"": 6, ""sheet_roof"": 4, ""tarpaulin"": 1, ""vegetation_ground"": 1}"
+2,PV01 only,extended range,B,0.999,0.882,13,26,0.5,0.638,0,2,13,"{""dark_surface"": 1, ""tarpaulin"": 1}"
+2,Vijayawada only,old range,B,0.95,0.944,15,26,0.577,0.716,0,5,13,"{""sheet_roof"": 1}"
+2,Vijayawada only,extended range,B,0.95,0.944,15,26,0.577,0.716,0,5,13,"{""sheet_roof"": 1}"
+2,PV01 then Vijayawada,old range,B,0.8,0.655,19,26,0.731,0.691,0,8,13,"{""dark_surface"": 2, ""sheet_roof"": 2, ""tarpaulin"": 1, ""vegetation_ground"": 4, ""water_heater"": 1}"
+2,PV01 then Vijayawada,extended range,B,0.8,0.655,19,26,0.731,0.691,0,8,13,"{""dark_surface"": 2, ""sheet_roof"": 2, ""tarpaulin"": 1, ""vegetation_ground"": 4, ""water_heater"": 1}"
+3,PV01 only,old range,A,0.95,0.773,22,34,0.647,0.704,0,1,11,"{""dark_surface"": 1, ""sheet_roof"": 2, ""tarpaulin"": 1, ""water_heater"": 1}"
+3,PV01 only,extended range,A,0.995,0.857,22,34,0.647,0.737,1,1,11,"{""sheet_roof"": 1, ""water_heater"": 1}"
+3,Vijayawada only,old range,A,0.15,0.714,28,34,0.824,0.765,0,5,11,"{""dark_surface"": 1, ""sheet_roof"": 3, ""tarpaulin"": 1, ""vegetation_ground"": 3, ""water_heater"": 2}"
+3,Vijayawada only,extended range,A,0.998,0.958,27,34,0.794,0.869,0,4,11,"{""water_heater"": 1}"
+3,PV01 then Vijayawada,old range,A,0.15,0.529,30,34,0.882,0.662,0,7,11,"{""dark_surface"": 5, ""sheet_roof"": 6, ""tarpaulin"": 1, ""vegetation_ground"": 7, ""water_heater"": 5}"
+3,PV01 then Vijayawada,extended range,A,0.15,0.529,30,34,0.882,0.662,0,7,11,"{""dark_surface"": 5, ""sheet_roof"": 6, ""tarpaulin"": 1, ""vegetation_ground"": 7, ""water_heater"": 5}"
+3,PV01 only,old range,B,0.9,0.75,15,26,0.577,0.652,0,4,13,"{""dark_surface"": 1, ""sheet_roof"": 1, ""vegetation_ground"": 4}"
+3,PV01 only,extended range,B,0.995,0.882,13,26,0.5,0.638,2,2,13,{}
+3,Vijayawada only,old range,B,0.95,0.812,12,26,0.462,0.589,0,2,13,"{""dark_surface"": 1, ""sheet_roof"": 2}"
+3,Vijayawada only,extended range,B,0.95,0.812,12,26,0.462,0.589,0,2,13,"{""dark_surface"": 1, ""sheet_roof"": 2}"
+3,PV01 then Vijayawada,old range,B,0.95,0.833,16,26,0.615,0.708,0,6,13,"{""dark_surface"": 1, ""sheet_roof"": 1, ""tarpaulin"": 2}"
+3,PV01 then Vijayawada,extended range,B,0.95,0.833,16,26,0.615,0.708,0,6,13,"{""dark_surface"": 1, ""sheet_roof"": 1, ""tarpaulin"": 2}"
+4,PV01 only,old range,A,0.65,0.559,23,34,0.676,0.612,1,1,11,"{""dark_surface"": 7, ""sheet_roof"": 3, ""vegetation_ground"": 3, ""water_heater"": 1}"
+4,PV01 only,extended range,A,0.995,0.9,21,34,0.618,0.733,0,1,11,"{""dark_surface"": 1, ""sheet_roof"": 1}"
+4,Vijayawada only,old range,A,0.9,0.706,27,34,0.794,0.747,0,4,11,"{""dark_surface"": 1, ""sheet_roof"": 4, ""tarpaulin"": 2, ""vegetation_ground"": 1, ""water_heater"": 2}"
+4,Vijayawada only,extended range,A,0.9,0.706,27,34,0.794,0.747,0,4,11,"{""dark_surface"": 1, ""sheet_roof"": 4, ""tarpaulin"": 2, ""vegetation_ground"": 1, ""water_heater"": 2}"
+4,PV01 then Vijayawada,old range,A,0.9,0.742,26,34,0.765,0.753,0,4,11,"{""dark_surface"": 2, ""vegetation_ground"": 4, ""water_heater"": 2}"
+4,PV01 then Vijayawada,extended range,A,0.999,0.885,25,34,0.735,0.803,0,3,11,"{""vegetation_ground"": 1, ""water_heater"": 2}"
+4,PV01 only,old range,B,0.95,0.818,15,26,0.577,0.677,0,4,13,"{""dark_surface"": 1, ""sheet_roof"": 1, ""vegetation_ground"": 2}"
+4,PV01 only,extended range,B,0.999,0.944,15,26,0.577,0.716,0,4,13,"{""sheet_roof"": 1}"
+4,Vijayawada only,old range,B,0.95,0.714,13,26,0.5,0.588,0,3,13,"{""dark_surface"": 1, ""sheet_roof"": 2, ""tarpaulin"": 1, ""vegetation_ground"": 2}"
+4,Vijayawada only,extended range,B,0.98,0.682,13,26,0.5,0.577,1,3,13,"{""dark_surface"": 1, ""sheet_roof"": 2, ""tarpaulin"": 1, ""vegetation_ground"": 2}"
+4,PV01 then Vijayawada,old range,B,0.95,0.8,17,26,0.654,0.72,0,7,13,"{""sheet_roof"": 1, ""tarpaulin"": 2, ""vegetation_ground"": 1, ""water_heater"": 1}"
+4,PV01 then Vijayawada,extended range,B,0.95,0.8,17,26,0.654,0.72,0,7,13,"{""sheet_roof"": 1, ""tarpaulin"": 2, ""vegetation_ground"": 1, ""water_heater"": 1}"
+0,PV01 only,old range,combined,,0.625,42,60,0.7,0.66,0,9,24,
+0,PV01 only,extended range,combined,,0.837,38,60,0.633,0.721,1,5,24,
+0,Vijayawada only,old range,combined,,0.629,41,60,0.683,0.655,1,8,24,
+0,Vijayawada only,extended range,combined,,0.632,39,60,0.65,0.641,1,7,24,
+0,PV01 then Vijayawada,old range,combined,,0.8,41,60,0.683,0.737,0,8,24,
+0,PV01 then Vijayawada,extended range,combined,,0.8,41,60,0.683,0.737,0,8,24,
+1,PV01 only,old range,combined,,0.765,41,60,0.683,0.722,0,8,24,
+1,PV01 only,extended range,combined,,0.946,36,60,0.6,0.734,0,3,24,
+1,Vijayawada only,old range,combined,,0.754,43,60,0.717,0.735,0,10,24,
+1,Vijayawada only,extended range,combined,,0.754,43,60,0.717,0.735,0,10,24,
+1,PV01 then Vijayawada,old range,combined,,0.849,46,60,0.767,0.806,0,13,24,
+1,PV01 then Vijayawada,extended range,combined,,0.849,46,60,0.767,0.806,0,13,24,
+2,PV01 only,old range,combined,,0.59,38,60,0.633,0.611,0,5,24,
+2,PV01 only,extended range,combined,,0.773,36,60,0.6,0.675,0,3,24,
+2,Vijayawada only,old range,combined,,0.778,43,60,0.717,0.746,0,10,24,
+2,Vijayawada only,extended range,combined,,0.778,43,60,0.717,0.746,0,10,24,
+2,PV01 then Vijayawada,old range,combined,,0.605,49,60,0.817,0.695,0,15,24,
+2,PV01 then Vijayawada,extended range,combined,,0.633,41,60,0.683,0.657,1,11,24,
+3,PV01 only,old range,combined,,0.761,37,60,0.617,0.681,0,5,24,
+3,PV01 only,extended range,combined,,0.868,35,60,0.583,0.698,3,3,24,
+3,Vijayawada only,old range,combined,,0.745,40,60,0.667,0.704,0,7,24,
+3,Vijayawada only,extended range,combined,,0.9,39,60,0.65,0.755,0,6,24,
+3,PV01 then Vijayawada,old range,combined,,0.627,46,60,0.767,0.69,0,13,24,
+3,PV01 then Vijayawada,extended range,combined,,0.627,46,60,0.767,0.69,0,13,24,
+4,PV01 only,old range,combined,,0.661,38,60,0.633,0.647,1,5,24,
+4,PV01 only,extended range,combined,,0.921,36,60,0.6,0.727,0,5,24,
+4,Vijayawada only,old range,combined,,0.709,40,60,0.667,0.687,0,7,24,
+4,Vijayawada only,extended range,combined,,0.696,40,60,0.667,0.681,1,7,24,
+4,PV01 then Vijayawada,old range,combined,,0.768,43,60,0.717,0.741,0,11,24,
+4,PV01 then Vijayawada,extended range,combined,,0.843,42,60,0.7,0.765,0,10,24,

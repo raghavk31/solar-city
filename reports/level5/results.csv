@@ -1,0 +1,22 @@
+model,fold,threshold,detections,correct,new,precision,installations,found,recall,f1
+zero-shot NREL 0.57 m,A,0.3,37,9,1,0.25,34,13,0.382,0.302
+zero-shot NREL 0.57 m,B,0.35,28,8,2,0.286,26,8,0.308,0.296
+zero-shot NREL 0.57 m,combined,,65,17,3,0.266,60,21,0.35,0.302
+zero-shot NREL 0.30 m,A,0.55,30,9,1,0.321,34,9,0.265,0.29
+zero-shot NREL 0.30 m,B,0.4,51,11,1,0.22,26,7,0.269,0.242
+zero-shot NREL 0.30 m,combined,,81,20,2,0.256,60,16,0.267,0.261
+zero-shot Roofpedia raw 0.30 m,A,0.85,28,10,1,0.417,34,13,0.382,0.399
+zero-shot Roofpedia raw 0.30 m,B,0.45,19,7,0,0.438,26,6,0.231,0.302
+zero-shot Roofpedia raw 0.30 m,combined,,47,17,1,0.425,60,19,0.317,0.363
+zero-shot Roofpedia clean-up 0.30 m,A,0.3,8,6,0,0.75,34,11,0.324,0.452
+zero-shot Roofpedia clean-up 0.30 m,B,0.65,3,3,0,1.0,26,3,0.115,0.207
+zero-shot Roofpedia clean-up 0.30 m,combined,,11,9,0,0.818,60,14,0.233,0.363
+PV01 only,A,0.95,31,17,10,0.548,34,24,0.706,0.617
+PV01 only,B,0.45,36,18,16,0.514,26,18,0.692,0.59
+PV01 only,combined,,67,35,26,0.53,60,42,0.7,0.603
+Vijayawada only,A,0.95,44,22,19,0.512,34,28,0.824,0.631
+Vijayawada only,B,0.9,21,12,9,0.571,26,13,0.5,0.533
+Vijayawada only,combined,,65,34,28,0.531,60,41,0.683,0.598
+PV01 then Vijayawada,A,0.9,31,20,6,0.667,34,27,0.794,0.725
+PV01 then Vijayawada,B,0.95,20,14,5,0.7,26,14,0.538,0.609
+PV01 then Vijayawada,combined,,51,34,11,0.68,60,41,0.683,0.682

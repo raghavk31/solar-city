@@ -1,0 +1,9 @@
+model,fold,threshold,detections,correct,new,precision,installations,found,recall,f1,seed
+Vijayawada only,A,0.15,41,23,11,0.59,34,29,0.853,0.697,1
+Vijayawada only,A,0.95,44,22,19,0.512,34,28,0.824,0.631,0
+PV01 then Vijayawada,A,0.95,29,20,4,0.741,34,27,0.794,0.767,1
+PV01 then Vijayawada,A,0.9,31,20,6,0.667,34,27,0.794,0.725,0
+Vijayawada only,B,0.9,18,15,3,0.833,26,14,0.538,0.654,1
+Vijayawada only,B,0.9,21,12,9,0.571,26,13,0.5,0.533,0
+PV01 then Vijayawada,B,0.9,23,17,5,0.739,26,17,0.654,0.694,1
+PV01 then Vijayawada,B,0.95,20,14,5,0.7,26,14,0.538,0.609,0

@@ -20,7 +20,8 @@
   which one person looked at every 40&nbsp;m square of the <span data-k="area"></span>&nbsp;sq&nbsp;km
   site and marked every solar installation by hand. The models were trained on American and
   European roofs. Here the best of them finds about a third of the installations at its default
-  setting, and most of what the models flag is not solar.</p>
+  setting, and most of what the models flag is not solar. A small model trained for this pixel
+  size does about twice as well, but still misses half the small systems.</p>
 </header>
 
 <section class="numbers" aria-label="Headline numbers">
@@ -131,6 +132,38 @@
   <div class="scroll"><table id="t-cats"></table></div>
 </section>
 
+<section>
+  <h2>Training on the site</h2>
+  <p>After the zero-shot numbers were fixed, a small patch classifier (an ImageNet-pretrained
+  ResNet18 looking at 9.6&nbsp;m squares at 0.30&nbsp;m per pixel) was trained on one half of the
+  checkerboard and tested on the other, then the halves were swapped. Three versions: one
+  trained only on a public Chinese PV dataset (Jiang et al. 2021, PV01) that never saw a
+  Singh Nagar label, one trained only on Singh Nagar, and one that starts from the first and
+  is fine-tuned on Singh Nagar. Each was trained five times with different random seeds, and
+  every unmatched detection (136 places) was checked by hand as before.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Model (both test halves, 60 installations; mean of 5 runs)</th><th>Precision</th><th>Found</th><th>Small found (of 24)</th><th>F1 (range)</th></tr></thead>
+    <tbody>
+      <tr><td>Best zero-shot (Roofpedia raw, 0.30&nbsp;m, held-out threshold)</td><td>0.43</td><td>19</td><td>1</td><td>0.36</td></tr>
+      <tr><td>PV01 only</td><td>0.68</td><td>39</td><td>6.4</td><td>0.66 (0.61&ndash;0.72)</td></tr>
+      <tr><td>Singh Nagar only</td><td>0.72</td><td>41</td><td>8.4</td><td>0.71 (0.66&ndash;0.75)</td></tr>
+      <tr><td>PV01, then fine-tuned on Singh Nagar</td><td>0.73</td><td>45</td><td>12.0</td><td>0.73 (0.69&ndash;0.81)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every trained version roughly doubles F1. The version that never saw a local label already
+  gets most of the way, so much of the gain comes from a model built for this pixel size with a
+  locally chosen threshold. The two versions that saw local labels differ little (0.03 F1,
+  better in three of five runs; a bootstrap over test blocks puts the 95% interval at
+  &minus;0.02 to 0.08). Fine-tuning from PV01 does seem to help with small installations, but
+  half of them are still missed. One more pattern: water heaters start to show up as false
+  alarms as the models get better at small panels (about 4 per run for the fine-tuned model,
+  none for the zero-shot ones).</p>
+  <p class="note">A single first run had suggested that local labels mainly removed the dark-roof
+  false alarms; over five runs that did not hold. Thresholds rest on 6 or 7 installations per
+  fold. The trained models' map has 2.4&nbsp;m pixels; coarsening Roofpedia the same way raises
+  its F1 only from 0.36 to 0.42.</p>
+</section>
+
 <section id="gallery" hidden>
   <h2>Gallery</h2>
   <p>Crops of 24&nbsp;m square from the drone mosaic, shown at 0.06&nbsp;m per pixel, which is
@@ -178,8 +211,9 @@
     <li>Drone imagery flown during floods and downsampled is not the same as native
       satellite imagery at 0.3 to 0.5&nbsp;m. Wet surfaces from the floods are among the
       false alarms.</li>
-    <li>The census was done by one person, who missed at least <span data-k="census_missed"></span>
-      installations that the models found. Recall is measured against the census alone.</li>
+    <li>The census was done by one person, who missed at least 14 installations that the models
+      found (<span data-k="census_missed"></span> by the zero-shot models, 6 more by the trained
+      ones). Recall is measured against the census alone.</li>
     <li>The official APCPDCL figure covers an unpublished area that only partly overlaps the
       imagery, and counts up to today. It cannot be compared with the census.</li>
     <li>Water heaters are uncommon here (<span data-k="wh"></span> against

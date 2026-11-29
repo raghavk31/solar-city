@@ -1,0 +1,36 @@
+model,fold,tag,installations,found
+zero-shot NREL 0.57 m,A,typical,23,12
+zero-shot NREL 0.57 m,A,small,11,1
+zero-shot NREL 0.57 m,B,small,13,2
+zero-shot NREL 0.57 m,B,sheet_roof,1,0
+zero-shot NREL 0.57 m,B,typical,12,6
+zero-shot NREL 0.30 m,A,typical,23,9
+zero-shot NREL 0.30 m,A,small,11,0
+zero-shot NREL 0.30 m,B,small,13,0
+zero-shot NREL 0.30 m,B,sheet_roof,1,0
+zero-shot NREL 0.30 m,B,typical,12,7
+zero-shot Roofpedia raw 0.30 m,A,typical,23,12
+zero-shot Roofpedia raw 0.30 m,A,small,11,1
+zero-shot Roofpedia raw 0.30 m,B,small,13,0
+zero-shot Roofpedia raw 0.30 m,B,sheet_roof,1,0
+zero-shot Roofpedia raw 0.30 m,B,typical,12,6
+zero-shot Roofpedia clean-up 0.30 m,A,typical,23,11
+zero-shot Roofpedia clean-up 0.30 m,A,small,11,0
+zero-shot Roofpedia clean-up 0.30 m,B,small,13,0
+zero-shot Roofpedia clean-up 0.30 m,B,sheet_roof,1,0
+zero-shot Roofpedia clean-up 0.30 m,B,typical,12,3
+PV01 only,A,typical,23,22
+PV01 only,A,small,11,2
+Vijayawada only,A,typical,23,23
+Vijayawada only,A,small,11,5
+PV01 then Vijayawada,A,typical,23,23
+PV01 then Vijayawada,A,small,11,4
+PV01 only,B,small,13,7
+PV01 only,B,sheet_roof,1,0
+PV01 only,B,typical,12,11
+Vijayawada only,B,small,13,3
+Vijayawada only,B,sheet_roof,1,0
+Vijayawada only,B,typical,12,10
+PV01 then Vijayawada,B,small,13,4
+PV01 then Vijayawada,B,sheet_roof,1,0
+PV01 then Vijayawada,B,typical,12,10

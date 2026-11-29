@@ -1,0 +1,5 @@
+fold,part,pv_sources,pv_dropped,pv_patches,hard_sources,hard_dropped,hard_patches,random_patches
+A,train,33,5,224,83,7,608,6000
+A,val,9,0,36,20,1,76,2000
+B,train,39,1,304,97,4,744,6000
+B,val,21,4,68,26,3,90,2000

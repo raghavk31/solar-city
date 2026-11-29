@@ -11,5 +11,7 @@ data/census/tiles/
 data/model_outputs/
 notebooks/learn/artifacts/
 data/verify/crops/
+data/verify/crops_level5/
+data/verify/crops_level5seeds/
 data/arrays/crops/
 data/groups/crops/

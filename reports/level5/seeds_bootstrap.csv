@@ -1,0 +1,6 @@
+what,low,median,high,share_above_0
+F1 PV01 only (mean over 5 seeds),0.552,0.665,0.754,
+F1 Vijayawada only (mean over 5 seeds),0.599,0.703,0.789,
+F1 PV01 then Vijayawada (mean over 5 seeds),0.644,0.732,0.808,
+fine-tuned minus PV01 only,-0.001,0.068,0.142,0.974
+fine-tuned minus Vijayawada only,-0.021,0.027,0.081,0.874

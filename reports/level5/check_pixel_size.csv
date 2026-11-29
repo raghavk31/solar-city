@@ -1,0 +1,13 @@
+model,pixel,test_half,threshold,test_f1,objects,median_m2,max_m2,precision,found,recall,new
+zero-shot NREL 0.30 m,0.3 m,1,0.55,0.29,30,39.5,148,,,,
+zero-shot NREL 0.30 m,0.3 m,0,0.4,0.242,51,40.2,231,,,,
+zero-shot NREL 0.30 m,0.3 m,combined,,0.261,,,,0.256,16/60,0.267,2
+zero-shot NREL 0.30 m,2.4 m,1,0.55,0.293,26,80.6,219,,,,
+zero-shot NREL 0.30 m,2.4 m,0,0.35,0.222,56,74.9,962,,,,
+zero-shot NREL 0.30 m,2.4 m,combined,,0.247,,,,0.203,19/60,0.317,3
+zero-shot Roofpedia raw 0.30 m,0.3 m,1,0.85,0.399,28,5.5,107,,,,
+zero-shot Roofpedia raw 0.30 m,0.3 m,0,0.45,0.302,19,8.5,102,,,,
+zero-shot Roofpedia raw 0.30 m,0.3 m,combined,,0.363,,,,0.425,19/60,0.317,2
+zero-shot Roofpedia raw 0.30 m,2.4 m,1,0.8,0.473,26,25.9,265,,,,
+zero-shot Roofpedia raw 0.30 m,2.4 m,0,0.8,0.323,16,31.7,144,,,,
+zero-shot Roofpedia raw 0.30 m,2.4 m,combined,,0.423,,,,0.5,22/60,0.367,1

@@ -339,14 +339,16 @@ if (typeof module !== "undefined") {
 <script id="ui">
 "use strict";
 (function () {
-  var LS_LABELS = "solarcity.verify.v1";
+  // ?set=level5 keeps a separate round of checks: own browser storage, own export file name
+  var SET = (new URLSearchParams(location.search).get("set") || "").replace(/[^a-z0-9]/gi, "");
+  var LS_LABELS = "solarcity.verify.v1" + (SET ? "." + SET : "");
   var LS_NAME = "solarcity.labeller.v1";
   var LS_OPTS = "solarcity.verify.opts.v1";
   var KEYMAP = { "1": "pv", "2": "water_heater", "3": "tarpaulin", "4": "tank", "5": "sheet_roof", "6": "dark_surface", "7": "vegetation_ground", "8": "other", u: "unsure" };
   var NICE = { pv: "PV (census missed it)", water_heater: "water heater", tarpaulin: "tarpaulin / plastic sheet", tank: "water tank", sheet_roof: "metal or sheet roof", dark_surface: "dark roof, shadow or wet surface", vegetation_ground: "vegetation or ground", other: "other", unsure: "unsure" };
 
   var params = new URLSearchParams(location.search);
-  var csvUrl = params.get("csv") || "/data/verify/items.csv";
+  var csvUrl = params.get("csv") || (SET ? "/data/verify/" + SET + "_items.csv" : "/data/verify/items.csv");
 
   var $ = function (id) { return document.getElementById(id); };
   var img = $("img"), stage = $("stage"), noteEl = $("note");
@@ -580,7 +582,7 @@ if (typeof module !== "undefined") {
     if (!out.length) { flash("Nothing labelled yet", true); return; }
     var csv = toCSV(OUT_COLS, out);
     var d = new Date(), pad = function (x) { return (x < 10 ? "0" : "") + x; };
-    var name = "verify_items_" + safeName(labeller) + "_" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".csv";
+    var name = "verify_items_" + (SET ? SET + "_" : "") + safeName(labeller) + "_" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".csv";
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     a.download = name; document.body.appendChild(a); a.click();

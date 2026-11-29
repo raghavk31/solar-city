@@ -1,0 +1,15 @@
+model,fold,dark_surface,sheet_roof,tarpaulin,vegetation_ground,water_heater,new (unchecked),checked PV the census missed
+zero-shot NREL 0.57 m,A,16,10,0,0,0,1,1
+zero-shot NREL 0.57 m,B,17,1,0,0,0,2,1
+zero-shot NREL 0.30 m,A,10,7,1,0,0,1,1
+zero-shot NREL 0.30 m,B,28,8,2,0,0,1,5
+zero-shot Roofpedia raw 0.30 m,A,4,7,0,2,0,1,1
+zero-shot Roofpedia raw 0.30 m,B,5,4,0,0,0,0,2
+zero-shot Roofpedia clean-up 0.30 m,A,1,0,0,1,0,0,0
+zero-shot Roofpedia clean-up 0.30 m,B,0,0,0,0,0,0,1
+PV01 only,A,0,1,0,1,2,10,0
+Vijayawada only,A,0,1,0,0,1,19,1
+PV01 then Vijayawada,A,0,1,0,0,3,6,0
+PV01 only,B,0,0,0,0,1,16,2
+Vijayawada only,B,0,0,0,0,0,9,1
+PV01 then Vijayawada,B,0,0,1,0,0,5,2
