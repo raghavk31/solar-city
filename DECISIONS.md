@@ -388,3 +388,25 @@ The seed 0 readings that local labels mainly bought precision and that the fine-
 flags no dark roofs do not hold over five seeds; WRITEUP section 7, the site and
 reports/level5/results.md now report the five-seed means. New: water-heater false positives rise
 with the trained models (1.4, 2.4, 4.2 per run; zero-shot 0 at default thresholds).
+
+## 2026-11-29: five-seed Level 5 published (owner's go)
+Results page redeployed to https://solar-city-kappa.vercel.app (production, site/ only; .env*,
+.gitignore and .vercel checked 404). Public repo updated through export_public.py (commit 80d71a3):
+first public release of the Level 5 notebook, scripts and reports. Checked before pushing: no
+coordinate columns or values in the Level 5 files; both Level 5 check-item files and label files
+excluded.
+
+## 2026-11-29: overlapping checks from the two Level 5 rounds
+One seed 0 detection (fine-tuned, fold A) was excluded as unsure after the first check; a larger
+overlapping place from the second round, labelled vegetation, now covers most of its pixels, so
+inherit_verify gives it that label and seed 0's fine-tuned F1 goes from 0.744 to 0.737. Kept as
+is: the rule (majority of pixels) is the one used everywhere, both labels are the owner's, and
+it moves one object. Noted in the notebook and reports/level5/results.md.
+
+## 2026-11-29: rung one closed
+reports/RUNG1_CLOSE.md records what shipped, the final numbers, what rung two can use (the census,
+an error model for detector-based PV layers, a derived upper bound of about 0.82 on the human
+census's recall, a section-level 3.5 kW per installation anchor) and what it must not assume
+(complete or current PV layer, known capacity, known network, one site generalising). Open items:
+second labeller, second site, Level 6. Rung one ran 12 to 29 Nov, past the 10 to 14 day timebox;
+the overrun went into the full census and the Level 5 checks.

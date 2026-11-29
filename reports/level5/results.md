@@ -161,7 +161,10 @@ zero-shot runs at default thresholds; still rare.
 
 `src/level5_seeds.py` trained every arm with seeds 0 to 4 (PV01 varies with the seed too; the
 fine-tuned arm of seed s starts from PV01 seed s). Split, patches, steps and threshold rule as
-above. Seed 0 reproduced the committed numbers exactly. The trained models' 118 new unchecked
+above. Seed 0 reproduced the committed numbers exactly before the new checks; with them, seed 0's
+fine-tuned F1 is 0.737, not 0.744, because one fold A detection that the first check excluded
+as unsure lies mostly inside a place the second check labelled vegetation (a detection takes
+the label of the checked place covering most of its pixels). The trained models' 118 new unchecked
 detections (87 places after merging within 3 m) were checked by the owner before scoring: 29
 vegetation or ground, 28 dark surfaces, 15 sheet roofs, 8 unsure, 6 tarpaulins, 1 water heater,
 no PV. Files: `seeds_all.csv` (every seed, fold and range), `seeds_summary.csv`,
